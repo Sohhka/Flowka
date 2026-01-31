@@ -704,6 +704,310 @@
     <value>Cuenta creada con exito.</value>
   </data>
 
+  <!-- Notas (nuevas claves) -->
+  <data name="Note_SearchPlaceholder" xml:space="preserve">
+    <value>Buscar una nota...</value>
+  </data>
+  <data name="Note_SortBy" xml:space="preserve">
+    <value>Ordenar por:</value>
+  </data>
+  <data name="Note_SortByModified" xml:space="preserve">
+    <value>Fecha de modificacion</value>
+  </data>
+  <data name="Note_SortByCreated" xml:space="preserve">
+    <value>Fecha de creacion</value>
+  </data>
+  <data name="Note_SortByTitle" xml:space="preserve">
+    <value>Titulo</value>
+  </data>
+  <data name="Note_NoNotesFound" xml:space="preserve">
+    <value>Ninguna nota encontrada</value>
+  </data>
+  <data name="Note_WordCount" xml:space="preserve">
+    <value>{0} palabras</value>
+  </data>
+  <data name="Note_NewButton" xml:space="preserve">
+    <value>+ Nueva nota</value>
+  </data>
+  <data name="Note_Images" xml:space="preserve">
+    <value>Imagenes</value>
+  </data>
+  <data name="Note_AddImage" xml:space="preserve">
+    <value>+ Agregar</value>
+  </data>
+  <data name="Note_NoImages" xml:space="preserve">
+    <value>Sin imagenes</value>
+  </data>
+  <data name="Note_LinkedTasks" xml:space="preserve">
+    <value>Tareas vinculadas</value>
+  </data>
+  <data name="Note_LinkTask" xml:space="preserve">
+    <value>Vincular una tarea...</value>
+  </data>
+  <data name="Note_NoLinkedTasks" xml:space="preserve">
+    <value>Sin tareas vinculadas</value>
+  </data>
+  <data name="Note_Saved" xml:space="preserve">
+    <value>Nota guardada</value>
+  </data>
+  <data name="Note_SaveError" xml:space="preserve">
+    <value>No se puede guardar la nota</value>
+  </data>
+  <data name="Note_LinkedTo" xml:space="preserve">
+    <value>Vinculado a "{0}"</value>
+  </data>
+  <data name="Note_UnlinkedFrom" xml:space="preserve">
+    <value>Desvinculado de "{0}"</value>
+  </data>
+
+  <!-- Tareas (nuevas claves) -->
+  <data name="Task_TitleLabel" xml:space="preserve">
+    <value>Titulo</value>
+  </data>
+  <data name="Task_LinkedNotes" xml:space="preserve">
+    <value>Notas vinculadas</value>
+  </data>
+  <data name="Task_LinkNote" xml:space="preserve">
+    <value>Vincular una nota...</value>
+  </data>
+  <data name="Task_NoLinkedNotes" xml:space="preserve">
+    <value>Sin notas vinculadas</value>
+  </data>
+  <data name="Task_ClearDate" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Task_Saved" xml:space="preserve">
+    <value>Tarea guardada</value>
+  </data>
+  <data name="Task_SaveError" xml:space="preserve">
+    <value>No se puede guardar la tarea</value>
+  </data>
+  <data name="Task_DeleteTitle" xml:space="preserve">
+    <value>Eliminar tarea</value>
+  </data>
+  <data name="Task_DeleteConfirmMsg" xml:space="preserve">
+    <value>Desea eliminar "{0}"?</value>
+  </data>
+  <data name="Task_LinkedTo" xml:space="preserve">
+    <value>Vinculado a "{0}"</value>
+  </data>
+  <data name="Task_UnlinkedFrom" xml:space="preserve">
+    <value>Desvinculado de "{0}"</value>
+  </data>
+  <data name="Task_Status_Archived" xml:space="preserve">
+    <value>Archivada</value>
+  </data>
+
+  <!-- Calendario (nuevas claves) -->
+  <data name="Calendar_Mon" xml:space="preserve">
+    <value>Lun</value>
+  </data>
+  <data name="Calendar_Tue" xml:space="preserve">
+    <value>Mar</value>
+  </data>
+  <data name="Calendar_Wed" xml:space="preserve">
+    <value>Mie</value>
+  </data>
+  <data name="Calendar_Thu" xml:space="preserve">
+    <value>Jue</value>
+  </data>
+  <data name="Calendar_Fri" xml:space="preserve">
+    <value>Vie</value>
+  </data>
+  <data name="Calendar_Sat" xml:space="preserve">
+    <value>Sab</value>
+  </data>
+  <data name="Calendar_Sun" xml:space="preserve">
+    <value>Dom</value>
+  </data>
+  <data name="Calendar_SyncGoogle" xml:space="preserve">
+    <value>Sync Google</value>
+  </data>
+  <data name="Calendar_NewEvent" xml:space="preserve">
+    <value>+ Evento</value>
+  </data>
+  <data name="Calendar_EventsForDate" xml:space="preserve">
+    <value>Eventos del {0:dddd dd MMMM}</value>
+  </data>
+
+  <!-- Eventos (nuevas claves) -->
+  <data name="Event_Title" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="Event_NewTitle" xml:space="preserve">
+    <value>Nuevo evento</value>
+  </data>
+  <data name="Event_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Event_Description" xml:space="preserve">
+    <value>Descripcion</value>
+  </data>
+  <data name="Event_DescriptionPlaceholder" xml:space="preserve">
+    <value>Descripcion del evento...</value>
+  </data>
+  <data name="Event_TitlePlaceholder" xml:space="preserve">
+    <value>Titulo del evento</value>
+  </data>
+  <data name="Event_StartTime" xml:space="preserve">
+    <value>Hora de inicio</value>
+  </data>
+  <data name="Event_EndTime" xml:space="preserve">
+    <value>Hora de fin</value>
+  </data>
+  <data name="Event_Saved" xml:space="preserve">
+    <value>Evento guardado</value>
+  </data>
+  <data name="Event_SaveError" xml:space="preserve">
+    <value>No se puede guardar el evento</value>
+  </data>
+  <data name="Event_DeleteTitle" xml:space="preserve">
+    <value>Eliminar evento</value>
+  </data>
+  <data name="Event_DeleteConfirmMsg" xml:space="preserve">
+    <value>Desea eliminar "{0}"?</value>
+  </data>
+
+  <!-- Configuracion (nuevas claves) -->
+  <data name="Settings_Tasks" xml:space="preserve">
+    <value>Tareas</value>
+  </data>
+  <data name="Settings_ShowCompletedTasks" xml:space="preserve">
+    <value>Mostrar tareas completadas</value>
+  </data>
+  <data name="Settings_Calendar" xml:space="preserve">
+    <value>Calendario</value>
+  </data>
+  <data name="Settings_DefaultView" xml:space="preserve">
+    <value>Vista predeterminada</value>
+  </data>
+  <data name="Settings_Sounds" xml:space="preserve">
+    <value>Sonidos</value>
+  </data>
+  <data name="Settings_CompactMode" xml:space="preserve">
+    <value>Modo compacto</value>
+  </data>
+  <data name="Settings_DeleteAllData" xml:space="preserve">
+    <value>Eliminar todos los datos</value>
+  </data>
+  <data name="Settings_LearnMore" xml:space="preserve">
+    <value>Mas informacion</value>
+  </data>
+  <data name="Settings_LanguageChanged" xml:space="preserve">
+    <value>El idioma ha sido cambiado. La aplicacion se recargara.</value>
+  </data>
+  <data name="Settings_ExportShort" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="Settings_ImportShort" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+
+  <!-- Panel de control (nuevas claves) -->
+  <data name="Dashboard_UpcomingEvents" xml:space="preserve">
+    <value>Proximos eventos</value>
+  </data>
+  <data name="Dashboard_AllDay" xml:space="preserve">
+    <value>Todo el dia</value>
+  </data>
+  <data name="Dashboard_ModifiedOn" xml:space="preserve">
+    <value>Modificado el {0:dd/MM/yyyy}</value>
+  </data>
+  <data name="Dashboard_DueDateFormat" xml:space="preserve">
+    <value>Vence: {0:dd/MM}</value>
+  </data>
+  <data name="Dashboard_OpenSpotify" xml:space="preserve">
+    <value>Abrir Spotify</value>
+  </data>
+  <data name="Dashboard_SpotifyConnect" xml:space="preserve">
+    <value>Conecta tu cuenta de Spotify</value>
+  </data>
+  <data name="Dashboard_SpotifyConnectMsg" xml:space="preserve">
+    <value>Vincula tu cuenta desde la pagina de Perfil para ver tu musica aqui.</value>
+  </data>
+  <data name="Dashboard_SpotifyConnectButton" xml:space="preserve">
+    <value>Conectar Spotify</value>
+  </data>
+  <data name="Dashboard_NoPlayback" xml:space="preserve">
+    <value>Sin reproduccion</value>
+  </data>
+  <data name="Dashboard_OpenSpotifyMsg" xml:space="preserve">
+    <value>Abre Spotify para reproducir musica</value>
+  </data>
+
+  <!-- Perfil (nuevas claves) -->
+  <data name="Profile_AddEmail" xml:space="preserve">
+    <value>Agregar un email</value>
+  </data>
+  <data name="Profile_ConnectedAccounts" xml:space="preserve">
+    <value>Cuentas conectadas</value>
+  </data>
+  <data name="Profile_Statistics" xml:space="preserve">
+    <value>Estadisticas</value>
+  </data>
+  <data name="Profile_Tasks" xml:space="preserve">
+    <value>Tareas</value>
+  </data>
+  <data name="Profile_Notes" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="Profile_Events" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+
+  <!-- Autenticacion (nuevas claves) -->
+  <data name="Auth_Authentication" xml:space="preserve">
+    <value>Autenticacion</value>
+  </data>
+  <data name="Auth_PasswordMinLength" xml:space="preserve">
+    <value>Minimo 6 caracteres</value>
+  </data>
+  <data name="Auth_RepeatPassword" xml:space="preserve">
+    <value>Repita la contrasena</value>
+  </data>
+
+  <!-- Proyecto (nuevas claves) -->
+  <data name="Project_Detail" xml:space="preserve">
+    <value>Detalle del proyecto</value>
+  </data>
+  <data name="Project_ComingSoon" xml:space="preserve">
+    <value>Esta pagina estara disponible pronto</value>
+  </data>
+
+  <!-- Errores (nuevas claves) -->
+  <data name="Error_EmailRequired" xml:space="preserve">
+    <value>El email es requerido</value>
+  </data>
+  <data name="Error_DisplayNameRequired" xml:space="preserve">
+    <value>El nombre es requerido</value>
+  </data>
+  <data name="Error_PasswordRequired" xml:space="preserve">
+    <value>La contrasena es requerida</value>
+  </data>
+  <data name="Error_PasswordMinLength" xml:space="preserve">
+    <value>La contrasena debe tener al menos 6 caracteres</value>
+  </data>
+  <data name="Error_InternetRequired" xml:space="preserve">
+    <value>Se requiere conexion a internet</value>
+  </data>
+  <data name="Error_RegisterFailed" xml:space="preserve">
+    <value>Error al registrarse</value>
+  </data>
+  <data name="Error_ConnectionFailed" xml:space="preserve">
+    <value>Error de conexion</value>
+  </data>
+  <data name="Error_SyncFailed" xml:space="preserve">
+    <value>Error de sincronizacion</value>
+  </data>
+  <data name="Error_SyncGoogleFailed" xml:space="preserve">
+    <value>No se puede sincronizar Google Calendar.</value>
+  </data>
+
+  <!-- Kanban (nuevas claves) -->
+  <data name="Kanban_AddTaskButton" xml:space="preserve">
+    <value>+ Agregar una tarea</value>
+  </data>
+
   <!-- Idiomas disponibles -->
   <data name="Language_French" xml:space="preserve">
     <value>Francais</value>

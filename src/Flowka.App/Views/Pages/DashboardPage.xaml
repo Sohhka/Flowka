@@ -6,10 +6,11 @@
     xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.DashboardPage"
     x:DataType="vm:DashboardViewModel"
     Style="{StaticResource FlowkaPage}"
-    Title="Tableau de bord">
+    Title="{local:Translate Dashboard_Title}">
 
     <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing}">
         <ScrollView>
@@ -18,7 +19,7 @@
                 <!-- Header avec salutation -->
                 <VerticalStackLayout Grid.Row="0" Spacing="4">
                     <Label Text="{Binding Greeting}" Style="{StaticResource TitleLarge}" />
-                    <Label Text="Voici un aperçu de votre journée" Style="{StaticResource Subtitle}" />
+                    <Label Text="{local:Translate Dashboard_Overview}" Style="{StaticResource Subtitle}" />
                 </VerticalStackLayout>
 
                 <!-- Statistiques rapides -->

@@ -8,9 +8,9 @@ namespace Flowka.App;
 public partial class AppShell : Shell
 {
     // Social media URLs
-    private const string WebsiteUrl = "https://flowka.app";
-    private const string InstagramUrl = "https://instagram.com/flowka.app";
-    private const string TwitterUrl = "https://twitter.com/flowka_app";
+    private const string WebsiteUrl = "https://github.com/Sohhka";
+    private const string InstagramUrl = "https://www.instagram.com/sohhka_/";
+    private const string TwitterUrl = "https://x.com/sohhka";
     private const string DiscordUrl = "https://discord.gg/PPrKRwpc8u";
 
     public AppShell()

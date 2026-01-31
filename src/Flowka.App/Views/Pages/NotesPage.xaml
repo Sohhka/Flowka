@@ -5,6 +5,7 @@
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
     xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.NotesPage"
     x:DataType="vm:NotesViewModel"
     Style="{StaticResource FlowkaPage}"

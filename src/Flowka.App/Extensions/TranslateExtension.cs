@@ -28,6 +28,7 @@ public class TranslateExtension : IMarkupExtension<BindingBase>
         return new Binding
         {
             Mode = BindingMode.OneWay,
+            Path = nameof(TranslationSource.Value),
             Source = new TranslationSource(Key, _localizationService)
         };
     }

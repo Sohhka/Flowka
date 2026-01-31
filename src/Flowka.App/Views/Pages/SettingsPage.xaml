@@ -3,36 +3,37 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.SettingsPage"
     x:DataType="vm:SettingsViewModel"
     Style="{StaticResource FlowkaPage}"
-    Title="Paramètres">
+    Title="{local:Translate Settings_Title}">
 
     <ScrollView Padding="24">
         <VerticalStackLayout Spacing="24">
 
             <!-- Header -->
-            <Label Text="Paramètres" Style="{StaticResource TitleLarge}" />
+            <Label Text="{local:Translate Settings_Title}" Style="{StaticResource TitleLarge}" />
 
             <!-- Appearance -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Apparence" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_Appearance}" Style="{StaticResource TitleSmall}" />
 
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="16">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Thème" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Row="0" Grid.Column="0" Text="{local:Translate Settings_Theme}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Picker Grid.Row="0" Grid.Column="1"
                                 ItemsSource="{Binding ThemeOptions}"
                                 SelectedItem="{Binding SelectedTheme}"
                                 WidthRequest="150" />
 
-                        <Label Grid.Row="1" Grid.Column="0" Text="Langue" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{local:Translate Settings_Language}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Picker Grid.Row="1" Grid.Column="1"
                                 ItemsSource="{Binding LanguageOptions}"
                                 SelectedItem="{Binding SelectedLanguage}"
                                 WidthRequest="150" />
 
-                        <Label Grid.Row="2" Grid.Column="0" Text="Mode compact" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="{local:Translate Settings_CompactMode}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Switch Grid.Row="2" Grid.Column="1"
                                 IsToggled="{Binding CompactMode}"
                                 OnColor="{StaticResource Primary500}" />
@@ -43,10 +44,10 @@
             <!-- Tasks -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Tâches" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_Tasks}" Style="{StaticResource TitleSmall}" />
 
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" Text="Afficher les tâches terminées" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Column="0" Text="{local:Translate Settings_ShowCompletedTasks}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Switch Grid.Column="1"
                                 IsToggled="{Binding ShowCompletedTasks}"
                                 OnColor="{StaticResource Primary500}" />
@@ -57,10 +58,10 @@
             <!-- Calendar -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Calendrier" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_Calendar}" Style="{StaticResource TitleSmall}" />
 
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" Text="Vue par défaut" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Column="0" Text="{local:Translate Settings_DefaultView}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Picker Grid.Column="1"
                                 ItemsSource="{Binding CalendarViewOptions}"
                                 SelectedItem="{Binding DefaultCalendarView}"
@@ -72,15 +73,15 @@
             <!-- Notifications -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Notifications" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_Notifications}" Style="{StaticResource TitleSmall}" />
 
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="16">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Activer les notifications" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Row="0" Grid.Column="0" Text="{local:Translate Settings_EnableNotifications}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Switch Grid.Row="0" Grid.Column="1"
                                 IsToggled="{Binding EnableNotifications}"
                                 OnColor="{StaticResource Primary500}" />
 
-                        <Label Grid.Row="1" Grid.Column="0" Text="Sons" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{local:Translate Settings_Sounds}" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
                         <Switch Grid.Row="1" Grid.Column="1"
                                 IsToggled="{Binding EnableSounds}"
                                 OnColor="{StaticResource Primary500}" />
@@ -91,18 +92,18 @@
             <!-- Data -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Données" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_Data}" Style="{StaticResource TitleSmall}" />
 
                     <HorizontalStackLayout Spacing="12">
-                        <Button Text="Exporter"
+                        <Button Text="{local:Translate Settings_ExportShort}"
                                 Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ExportDataCommand}" />
-                        <Button Text="Importer"
+                        <Button Text="{local:Translate Settings_ImportShort}"
                                 Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ImportDataCommand}" />
                     </HorizontalStackLayout>
 
-                    <Button Text="Supprimer toutes les données"
+                    <Button Text="{local:Translate Settings_DeleteAllData}"
                             Style="{StaticResource DangerButton}"
                             Command="{Binding ClearAllDataCommand}" />
                 </VerticalStackLayout>
@@ -111,9 +112,9 @@
             <!-- About -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="12">
-                    <Label Text="À propos" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Settings_About}" Style="{StaticResource TitleSmall}" />
                     <Label Text="{Binding AppVersion, StringFormat='Flowka v{0}'}" Style="{StaticResource BodyMedium}" />
-                    <Button Text="En savoir plus"
+                    <Button Text="{local:Translate Settings_LearnMore}"
                             Style="{StaticResource GhostButton}"
                             Command="{Binding ShowAboutCommand}" />
                 </VerticalStackLayout>
