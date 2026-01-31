@@ -3,6 +3,7 @@ using CommunityToolkit.Maui.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Events;
 using Flowka.Core.Models;
@@ -45,7 +46,7 @@ public partial class KanbanViewModel : BaseViewModel
         _taskRepository = taskRepository;
         _kanbanRepository = kanbanRepository;
         _imageService = imageService;
-        Title = "Kanban";
+        Title = Localize.Get("Kanban_Title");
 
         WeakReferenceMessenger.Default.Register<TaskCreatedMessage>(this, async (r, m) => await RefreshAsync());
         WeakReferenceMessenger.Default.Register<TaskDeletedMessage>(this, async (r, m) => await RefreshAsync());
@@ -251,8 +252,8 @@ public partial class KanbanViewModel : BaseViewModel
     private async Task DeleteTaskAsync(FlowkaTask task)
     {
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer la tâche",
-            $"Voulez-vous vraiment supprimer \"{task.Title}\" ?");
+            Localize.Get("Task_DeleteTitle"),
+            Localize.Get("Task_DeleteConfirmMsg", task.Title));
 
         if (!confirm)
             return;
@@ -271,7 +272,7 @@ public partial class KanbanViewModel : BaseViewModel
     [RelayCommand]
     private async Task AddColumnAsync()
     {
-        var name = await DialogService.ShowPromptAsync("Nouvelle colonne", "Nom de la colonne");
+        var name = await DialogService.ShowPromptAsync(Localize.Get("Kanban_NewColumn"), Localize.Get("Kanban_ColumnName"));
         if (string.IsNullOrWhiteSpace(name) || CurrentBoard == null)
             return;
 
@@ -284,30 +285,28 @@ public partial class KanbanViewModel : BaseViewModel
     [RelayCommand]
     private async Task ShowColumnMenuAsync(KanbanColumnViewModel columnVm)
     {
-        var options = new[] { "Renommer", "Changer la couleur", "Supprimer" };
+        var renameOption = Localize.Get("Kanban_Rename");
+        var colorOption = Localize.Get("Kanban_ChangeColor");
+        var deleteOption = Localize.Get("Delete");
+        var options = new[] { renameOption, colorOption, deleteOption };
         var popup = new Views.Popups.FlowkaActionSheetPopup(columnVm.Column.Name, options);
         var result = await Application.Current!.MainPage!.ShowPopupAsync(popup);
 
-        switch (result as string)
-        {
-            case "Renommer":
-                await RenameColumnAsync(columnVm);
-                break;
-            case "Changer la couleur":
-                await ChangeColumnColorAsync(columnVm);
-                break;
-            case "Supprimer":
-                await DeleteColumnAsync(columnVm);
-                break;
-        }
+        var selected = result as string;
+        if (selected == renameOption)
+            await RenameColumnAsync(columnVm);
+        else if (selected == colorOption)
+            await ChangeColumnColorAsync(columnVm);
+        else if (selected == deleteOption)
+            await DeleteColumnAsync(columnVm);
     }
 
     [RelayCommand]
     private async Task RenameColumnAsync(KanbanColumnViewModel columnVm)
     {
         var newName = await DialogService.ShowPromptAsync(
-            "Renommer la colonne",
-            "Nouveau nom",
+            Localize.Get("Kanban_RenameColumn"),
+            Localize.Get("Kanban_NewName"),
             initialValue: columnVm.Column.Name);
 
         if (string.IsNullOrWhiteSpace(newName) || newName == columnVm.Column.Name)
@@ -322,20 +321,20 @@ public partial class KanbanViewModel : BaseViewModel
     {
         var colors = new[]
         {
-            ("Violet", "#6C4BF4"),
-            ("Violet clair", "#C77DFF"),
-            ("Jaune", "#FBBF24"),
-            ("Vert", "#4ADE80"),
-            ("Bleu", "#60A5FA"),
-            ("Rose", "#F472B6"),
-            ("Orange", "#FB923C"),
-            ("Rouge", "#F87171"),
-            ("Cyan", "#22D3EE"),
-            ("Indigo", "#818CF8")
+            (Localize.Get("Color_Violet"), "#6C4BF4"),
+            (Localize.Get("Color_LightViolet"), "#C77DFF"),
+            (Localize.Get("Color_Yellow"), "#FBBF24"),
+            (Localize.Get("Color_Green"), "#4ADE80"),
+            (Localize.Get("Color_Blue"), "#60A5FA"),
+            (Localize.Get("Color_Pink"), "#F472B6"),
+            (Localize.Get("Color_Orange"), "#FB923C"),
+            (Localize.Get("Color_Red"), "#F87171"),
+            (Localize.Get("Color_Cyan"), "#22D3EE"),
+            (Localize.Get("Color_Indigo"), "#818CF8")
         };
 
         var colorNames = colors.Select(c => c.Item1).ToArray();
-        var popup = new Views.Popups.FlowkaActionSheetPopup("Choisir une couleur", colorNames);
+        var popup = new Views.Popups.FlowkaActionSheetPopup(Localize.Get("Kanban_ChooseColor"), colorNames);
         var result = await Application.Current!.MainPage!.ShowPopupAsync(popup);
         var selected = result as string;
 
@@ -358,14 +357,14 @@ public partial class KanbanViewModel : BaseViewModel
         if (columnVm.Tasks.Count > 0)
         {
             await DialogService.ShowAlertAsync(
-                "Impossible de supprimer",
-                "Cette colonne contient des tâches. Déplacez-les d'abord.");
+                Localize.Get("Kanban_CannotDelete"),
+                Localize.Get("Kanban_ColumnHasTasks"));
             return;
         }
 
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer la colonne",
-            $"Voulez-vous vraiment supprimer \"{columnVm.Column.Name}\" ?");
+            Localize.Get("Kanban_DeleteColumn"),
+            Localize.Get("Kanban_DeleteColumnConfirmMsg", columnVm.Column.Name));
 
         if (!confirm || CurrentBoard == null)
             return;

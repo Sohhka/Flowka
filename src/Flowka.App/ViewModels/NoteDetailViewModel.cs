@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Flowka.App.Extensions;
 using Flowka.Core.Events;
 using Flowka.Core.Models;
 using Flowka.Core.Services.Interfaces;
@@ -59,7 +60,7 @@ public partial class NoteDetailViewModel : BaseViewModel
         _imageService = imageService;
         _linkingService = linkingService;
         _taskRepository = taskRepository;
-        Title = "Note";
+        Title = Localize.Get("Note_Edit");
     }
 
     partial void OnNoteIdChanged(string? value)
@@ -159,12 +160,12 @@ public partial class NoteDetailViewModel : BaseViewModel
             HasChanges = false;
 
             WeakReferenceMessenger.Default.Send(new NoteUpdatedMessage(Note));
-            await DialogService.ShowToastAsync("Note enregistrée");
+            await DialogService.ShowToastAsync(Localize.Get("Note_Saved"));
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Save note error: {ex.Message}");
-            await DialogService.ShowAlertAsync("Erreur", "Impossible de sauvegarder la note");
+            await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Note_SaveError"));
             return;
         }
 
@@ -178,8 +179,8 @@ public partial class NoteDetailViewModel : BaseViewModel
             return;
 
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer la note",
-            $"Voulez-vous vraiment supprimer \"{Note.Title}\" ?");
+            Localize.Get("Note_DeleteTitle"),
+            Localize.Get("Note_DeleteConfirmMsg", Note.Title));
 
         if (!confirm)
             return;
@@ -272,8 +273,8 @@ public partial class NoteDetailViewModel : BaseViewModel
         if (Note == null || image == null) return;
 
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer l'image",
-            "Voulez-vous vraiment supprimer cette image ?");
+            Localize.Get("Note_DeleteImageTitle"),
+            Localize.Get("Note_DeleteImageConfirm"));
 
         if (!confirm) return;
 
@@ -291,7 +292,7 @@ public partial class NoteDetailViewModel : BaseViewModel
         await _linkingService.LinkNoteToTaskAsync(Note.Id, task.Id);
         LinkedTasks.Add(task);
         AvailableTasks.Remove(task);
-        await DialogService.ShowToastAsync($"Lié à \"{task.Title}\"");
+        await DialogService.ShowToastAsync(Localize.Get("Note_LinkedTo", task.Title));
     }
 
     [RelayCommand]
@@ -302,7 +303,7 @@ public partial class NoteDetailViewModel : BaseViewModel
         await _linkingService.UnlinkNoteFromTaskAsync(Note.Id, task.Id);
         LinkedTasks.Remove(task);
         AvailableTasks.Add(task);
-        await DialogService.ShowToastAsync($"Délié de \"{task.Title}\"");
+        await DialogService.ShowToastAsync(Localize.Get("Note_UnlinkedFrom", task.Title));
     }
 
     [RelayCommand]

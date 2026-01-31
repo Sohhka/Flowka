@@ -230,7 +230,7 @@ public partial class ProfileViewModel : BaseViewModel
             System.Diagnostics.Debug.WriteLine($"Toggle connection error: {ex.Message}");
             await DialogService.ShowAlertAsync(
                 Localize.Get("Error"),
-                $"Erreur lors de la connexion à {account.ProviderName}");
+                Localize.Get("Profile_ConnectionError", account.ProviderName));
         }
     }
 

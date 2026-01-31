@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Events;
 using Flowka.Core.Models;
@@ -78,7 +79,7 @@ public partial class TaskDetailViewModel : BaseViewModel
         _localizationService = localizationService;
         _linkingService = linkingService;
         _noteRepository = noteRepository;
-        Title = "Tâche";
+        Title = Localize.Get("Task_Edit");
 
         // Initialiser les options avec les traductions
         PriorityOptions = new List<PickerOption<TaskPriority>>
@@ -95,7 +96,7 @@ public partial class TaskDetailViewModel : BaseViewModel
             new(FlowkaTaskStatus.Todo, _localizationService.GetString("Task_Status_Todo")),
             new(FlowkaTaskStatus.InProgress, _localizationService.GetString("Task_Status_InProgress")),
             new(FlowkaTaskStatus.Done, _localizationService.GetString("Task_Status_Done")),
-            new(FlowkaTaskStatus.Archived, "Archivé")
+            new(FlowkaTaskStatus.Archived, Localize.Get("Task_Status_Archived"))
         };
 
         // Valeurs par défaut
@@ -110,7 +111,7 @@ public partial class TaskDetailViewModel : BaseViewModel
             // Nouvelle tâche
             IsNewTask = true;
             Task = new FlowkaTask();
-            Title = "Nouvelle tâche";
+            Title = Localize.Get("Task_New");
 
             // If created from Kanban, pre-assign the column
             if (!string.IsNullOrEmpty(KanbanColumnId))
@@ -159,7 +160,7 @@ public partial class TaskDetailViewModel : BaseViewModel
     {
         if (string.IsNullOrWhiteSpace(TaskTitle))
         {
-            await DialogService.ShowAlertAsync("Erreur", "Le titre est obligatoire");
+            await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Error_RequiredField"));
             return;
         }
 
@@ -186,12 +187,12 @@ public partial class TaskDetailViewModel : BaseViewModel
             }
 
             HasChanges = false;
-            await DialogService.ShowToastAsync("Tâche enregistrée");
+            await DialogService.ShowToastAsync(Localize.Get("Task_Saved"));
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Save task error: {ex.Message}");
-            await DialogService.ShowAlertAsync("Erreur", "Impossible de sauvegarder la tâche");
+            await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Task_SaveError"));
             return;
         }
 
@@ -205,8 +206,8 @@ public partial class TaskDetailViewModel : BaseViewModel
             return;
 
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer la tâche",
-            $"Voulez-vous vraiment supprimer \"{Task.Title}\" ?");
+            Localize.Get("Task_DeleteTitle"),
+            Localize.Get("Task_DeleteConfirmMsg", Task.Title));
 
         if (!confirm)
             return;
@@ -279,7 +280,7 @@ public partial class TaskDetailViewModel : BaseViewModel
         await _linkingService.LinkNoteToTaskAsync(note.Id, Task.Id);
         LinkedNotes.Add(note);
         AvailableNotes.Remove(note);
-        await DialogService.ShowToastAsync($"Lié à \"{note.Title}\"");
+        await DialogService.ShowToastAsync(Localize.Get("Task_LinkedTo", note.Title));
     }
 
     [RelayCommand]
@@ -290,7 +291,7 @@ public partial class TaskDetailViewModel : BaseViewModel
         await _linkingService.UnlinkNoteFromTaskAsync(note.Id, Task.Id);
         LinkedNotes.Remove(note);
         AvailableNotes.Add(note);
-        await DialogService.ShowToastAsync($"Délié de \"{note.Title}\"");
+        await DialogService.ShowToastAsync(Localize.Get("Task_UnlinkedFrom", note.Title));
     }
 
     [RelayCommand]

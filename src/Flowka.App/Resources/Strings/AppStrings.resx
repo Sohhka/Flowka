@@ -988,6 +988,173 @@
     <value>+ Ajouter une tâche</value>
   </data>
 
+  <!-- Kanban - compléments -->
+  <data name="Kanban_Rename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Kanban_ChangeColor" xml:space="preserve">
+    <value>Changer la couleur</value>
+  </data>
+  <data name="Kanban_NewColumn" xml:space="preserve">
+    <value>Nouvelle colonne</value>
+  </data>
+  <data name="Kanban_RenameColumn" xml:space="preserve">
+    <value>Renommer la colonne</value>
+  </data>
+  <data name="Kanban_NewName" xml:space="preserve">
+    <value>Nouveau nom</value>
+  </data>
+  <data name="Kanban_ChooseColor" xml:space="preserve">
+    <value>Choisir une couleur</value>
+  </data>
+  <data name="Kanban_CannotDelete" xml:space="preserve">
+    <value>Impossible de supprimer</value>
+  </data>
+  <data name="Kanban_ColumnHasTasks" xml:space="preserve">
+    <value>Cette colonne contient des tâches. Déplacez-les d'abord.</value>
+  </data>
+  <data name="Kanban_DeleteColumnConfirmMsg" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer "{0}" ?</value>
+  </data>
+  <data name="Kanban_DefaultBoard" xml:space="preserve">
+    <value>Mon tableau</value>
+  </data>
+  <data name="Kanban_Column_Todo" xml:space="preserve">
+    <value>À faire</value>
+  </data>
+  <data name="Kanban_Column_InProgress" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="Kanban_Column_InReview" xml:space="preserve">
+    <value>En révision</value>
+  </data>
+  <data name="Kanban_Column_Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+
+  <!-- Couleurs -->
+  <data name="Color_Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Color_LightViolet" xml:space="preserve">
+    <value>Violet clair</value>
+  </data>
+  <data name="Color_Yellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="Color_Green" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="Color_Blue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="Color_Pink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="Color_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Color_Red" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="Color_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="Color_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+
+  <!-- Calendrier - compléments -->
+  <data name="Calendar_GoogleCalendar" xml:space="preserve">
+    <value>Google Calendar</value>
+  </data>
+  <data name="Calendar_GoogleCalendarMsg" xml:space="preserve">
+    <value>Connectez votre compte Google depuis la page Profil pour synchroniser votre calendrier.</value>
+  </data>
+  <data name="Calendar_SyncComplete" xml:space="preserve">
+    <value>Synchronisation terminée : {0} importé(s), {1} mis à jour</value>
+  </data>
+
+  <!-- Événement - compléments -->
+  <data name="Event_EndTimeError" xml:space="preserve">
+    <value>L'heure de fin doit être après l'heure de début</value>
+  </data>
+  <data name="Event_CancelChanges" xml:space="preserve">
+    <value>Annuler les modifications</value>
+  </data>
+  <data name="Event_CancelChangesConfirm" xml:space="preserve">
+    <value>Voulez-vous vraiment annuler les modifications ?</value>
+  </data>
+
+  <!-- Notes - compléments VM -->
+  <data name="Note_DeleteTitle" xml:space="preserve">
+    <value>Supprimer la note</value>
+  </data>
+  <data name="Note_DeleteConfirmMsg" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer "{0}" ?</value>
+  </data>
+  <data name="Note_DeleteImageTitle" xml:space="preserve">
+    <value>Supprimer l'image</value>
+  </data>
+  <data name="Note_DeleteImageConfirm" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer cette image ?</value>
+  </data>
+
+  <!-- Paramètres - compléments VM -->
+  <data name="Settings_ExportSuccess" xml:space="preserve">
+    <value>Données exportées vers:\n{0}</value>
+  </data>
+  <data name="Settings_ImportSuccess" xml:space="preserve">
+    <value>Données importées avec succès !</value>
+  </data>
+  <data name="Settings_ImportError" xml:space="preserve">
+    <value>Erreur lors de l'import. Vérifiez le format du fichier.</value>
+  </data>
+  <data name="Settings_ImportException" xml:space="preserve">
+    <value>Erreur lors de l'import: {0}</value>
+  </data>
+  <data name="Settings_ExportException" xml:space="preserve">
+    <value>Erreur lors de l'export: {0}</value>
+  </data>
+  <data name="Settings_Copyright" xml:space="preserve">
+    <value>© 2026 Flowka</value>
+  </data>
+
+  <!-- Profil - compléments -->
+  <data name="Profile_ConnectionError" xml:space="preserve">
+    <value>Erreur lors de la connexion à {0}</value>
+  </data>
+
+  <!-- Tâches - compléments convertisseur -->
+  <data name="Task_Reopen" xml:space="preserve">
+    <value>Rouvrir</value>
+  </data>
+  <data name="Task_MarkComplete" xml:space="preserve">
+    <value>Marquer comme terminé</value>
+  </data>
+
+  <!-- Shell -->
+  <data name="Shell_FollowUs" xml:space="preserve">
+    <value>Nous suivre</value>
+  </data>
+  <data name="Shell_FlowIntoProductivity" xml:space="preserve">
+    <value>Flow into productivity</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+
+  <!-- Dashboard - compléments -->
+  <data name="Dashboard_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Dashboard_NoUpcomingEvents" xml:space="preserve">
+    <value>Aucun événement prévu</value>
+  </data>
+  <data name="Dashboard_Calendar" xml:space="preserve">
+    <value>Calendrier</value>
+  </data>
+
   <!-- Langues disponibles -->
   <data name="Language_French" xml:space="preserve">
     <value>Français</value>

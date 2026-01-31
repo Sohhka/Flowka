@@ -5,6 +5,7 @@
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
     xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.NoteDetailPage"
     x:DataType="vm:NoteDetailViewModel"
     Style="{StaticResource FlowkaPage}"
@@ -31,7 +32,7 @@
                 <Button Text="{Binding Note.IsFavorite, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Retirer favori|Ajouter favori'}"
                         Style="{StaticResource GhostButton}"
                         Command="{Binding ToggleFavoriteCommand}" />
-                <Button Text="Supprimer"
+                <Button Text="{local:Translate Delete}"
                         Style="{StaticResource DangerButton}"
                         Command="{Binding DeleteCommand}" />
             </HorizontalStackLayout>
@@ -58,10 +59,10 @@
                                                  Size="16" />
                             </Image.Source>
                         </Image>
-                        <Label Text="Images" Style="{StaticResource TitleSmall}" />
+                        <Label Text="{local:Translate Note_Images}" Style="{StaticResource TitleSmall}" />
                     </HorizontalStackLayout>
                     <Button Grid.Column="1"
-                            Text="+ Ajouter"
+                            Text="{local:Translate Note_AddImage}"
                             Style="{StaticResource GhostButton}"
                             Command="{Binding AddImageCommand}" />
                 </Grid>
@@ -109,7 +110,7 @@
                     </CollectionView.ItemTemplate>
                 </CollectionView>
 
-                <Label Text="Aucune image"
+                <Label Text="{local:Translate Note_NoImages}"
                        Style="{StaticResource Caption}"
                        HorizontalOptions="Center"
                        IsVisible="{Binding Images.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
@@ -129,7 +130,7 @@
                                                  Size="16" />
                             </Image.Source>
                         </Image>
-                        <Label Text="Tâches liées" Style="{StaticResource TitleSmall}" />
+                        <Label Text="{local:Translate Note_LinkedTasks}" Style="{StaticResource TitleSmall}" />
                     </HorizontalStackLayout>
                     <Picker Grid.Column="1"
                             Title="Lier une tâche..."
@@ -188,7 +189,7 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <Label Text="Aucune tâche liée"
+                <Label Text="{local:Translate Note_NoLinkedTasks}"
                        Style="{StaticResource Caption}"
                        HorizontalOptions="Center"
                        IsVisible="{Binding LinkedTasks.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
@@ -215,7 +216,7 @@
             </VerticalStackLayout>
 
             <Button Grid.Column="1"
-                    Text="Enregistrer"
+                    Text="{local:Translate Save}"
                     Style="{StaticResource PrimaryButton}"
                     IsVisible="{Binding HasChanges}"
                     Command="{Binding SaveCommand}" />

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Flowka.App.Extensions;
 using Flowka.Core.Events;
 using Flowka.Core.Models;
 using Flowka.Core.Services.Interfaces;
@@ -46,7 +47,7 @@ public partial class NotesViewModel : BaseViewModel
     {
         _noteRepository = noteRepository;
         _imageService = imageService;
-        Title = "Notes";
+        Title = Localize.Get("Nav_Notes");
 
         WeakReferenceMessenger.Default.Register<NoteCreatedMessage>(this, async (r, m) => await RefreshAsync());
         WeakReferenceMessenger.Default.Register<NoteUpdatedMessage>(this, async (r, m) => await RefreshAsync());
@@ -132,7 +133,7 @@ public partial class NotesViewModel : BaseViewModel
     {
         var note = new Note
         {
-            Title = "Nouvelle note",
+            Title = Localize.Get("Note_New"),
             Content = string.Empty
         };
 
@@ -160,8 +161,8 @@ public partial class NotesViewModel : BaseViewModel
     private async Task DeleteNoteAsync(Note note)
     {
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer la note",
-            $"Voulez-vous vraiment supprimer \"{note.Title}\" ?");
+            Localize.Get("Note_DeleteTitle"),
+            Localize.Get("Note_DeleteConfirmMsg", note.Title));
 
         if (!confirm)
             return;

@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:Flowka.App.Views.Pages"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     Title="Flowka"
     Shell.FlyoutBehavior="Flyout"
     Shell.FlyoutWidth="280"
@@ -150,7 +151,7 @@
                        Text="Flowka"
                        Style="{StaticResource TitleMedium}"
                        TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark=White}" />
-                <Label Text="Flow into productivity"
+                <Label Text="{local:Translate Shell_FlowIntoProductivity}"
                        Style="{StaticResource Caption}"
                        TextColor="{StaticResource Primary300}" />
             </VerticalStackLayout>
@@ -158,27 +159,27 @@
     </Shell.FlyoutHeader>
 
     <!-- Navigation Items -->
-    <FlyoutItem Title="Tableau de bord" Icon="{OnPlatform 'dashboard.png', Default='dashboard.png'}">
+    <FlyoutItem x:Name="DashboardItem" Title="Tableau de bord" Icon="{OnPlatform 'dashboard.png', Default='dashboard.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:DashboardPage}" Route="dashboard" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Kanban" Icon="{OnPlatform 'kanban.png', Default='kanban.png'}">
+    <FlyoutItem x:Name="KanbanItem" Title="Kanban" Icon="{OnPlatform 'kanban.png', Default='kanban.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:KanbanPage}" Route="kanban" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Calendrier" Icon="{OnPlatform 'calendar.png', Default='calendar.png'}">
+    <FlyoutItem x:Name="CalendarItem" Title="Calendrier" Icon="{OnPlatform 'calendar.png', Default='calendar.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:CalendarPage}" Route="calendar" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Notes" Icon="{OnPlatform 'notes.png', Default='notes.png'}">
+    <FlyoutItem x:Name="NotesItem" Title="Notes" Icon="{OnPlatform 'notes.png', Default='notes.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:NotesPage}" Route="notes" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Profil" Icon="{OnPlatform 'profile.png', Default='profile.png'}">
+    <FlyoutItem x:Name="ProfileItem" Title="Profil" Icon="{OnPlatform 'profile.png', Default='profile.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:ProfilePage}" Route="profile" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Paramètres" Icon="{OnPlatform 'settings.png', Default='settings.png'}">
+    <FlyoutItem x:Name="SettingsItem" Title="Paramètres" Icon="{OnPlatform 'settings.png', Default='settings.png'}">
         <ShellContent ContentTemplate="{DataTemplate pages:SettingsPage}" Route="settings" />
     </FlyoutItem>
 
@@ -195,6 +196,7 @@
                 <Button HorizontalOptions="Fill"
                         Style="{StaticResource GhostButton}"
                         TextColor="{StaticResource Alert}"
+                        Text="{local:Translate Auth_Logout}"
                         Clicked="OnLogoutClicked">
                     <Button.ImageSource>
                         <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.RightFromBracket}"
@@ -202,7 +204,6 @@
                                          Color="{StaticResource Alert}"
                                          Size="16" />
                     </Button.ImageSource>
-                    <Button.Text>Déconnexion</Button.Text>
                 </Button>
 
                 <!-- Another Separator -->
@@ -211,7 +212,7 @@
                          HorizontalOptions="Fill" />
 
                 <!-- Social Links Title -->
-                <Label Text="Nous suivre"
+                <Label Text="{local:Translate Shell_FollowUs}"
                        Style="{StaticResource Caption}"
                        TextColor="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
                        HorizontalOptions="Center" />

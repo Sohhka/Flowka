@@ -2,6 +2,7 @@
 <toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:local="clr-namespace:Flowka.App.Extensions"
                x:Class="Flowka.App.Views.Popups.FlowkaPromptPopup"
                Color="Transparent"
                CanBeDismissedByTappingOutsideOfPopup="True">
@@ -46,11 +47,11 @@
             <!-- Buttons -->
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                 <Button Grid.Column="0"
-                        Text="Annuler"
+                        Text="{local:Translate Cancel}"
                         Style="{StaticResource GhostButton}"
                         Clicked="OnCancelClicked" />
                 <Button Grid.Column="1"
-                        Text="OK"
+                        Text="{local:Translate Ok}"
                         Style="{StaticResource PrimaryButton}"
                         Clicked="OnAcceptClicked" />
             </Grid>

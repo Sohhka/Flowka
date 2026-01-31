@@ -1008,6 +1008,155 @@
     <value>+ Agregar una tarea</value>
   </data>
 
+  <!-- Kanban - extras -->
+  <data name="Kanban_Rename" xml:space="preserve">
+    <value>Renombrar</value>
+  </data>
+  <data name="Kanban_ChangeColor" xml:space="preserve">
+    <value>Cambiar color</value>
+  </data>
+  <data name="Kanban_NewColumn" xml:space="preserve">
+    <value>Nueva columna</value>
+  </data>
+  <data name="Kanban_RenameColumn" xml:space="preserve">
+    <value>Renombrar columna</value>
+  </data>
+  <data name="Kanban_NewName" xml:space="preserve">
+    <value>Nuevo nombre</value>
+  </data>
+  <data name="Kanban_ChooseColor" xml:space="preserve">
+    <value>Elegir un color</value>
+  </data>
+  <data name="Kanban_CannotDelete" xml:space="preserve">
+    <value>No se puede eliminar</value>
+  </data>
+  <data name="Kanban_ColumnHasTasks" xml:space="preserve">
+    <value>Esta columna contiene tareas. Muévalas primero.</value>
+  </data>
+  <data name="Kanban_DeleteColumnConfirmMsg" xml:space="preserve">
+    <value>¿Está seguro de que desea eliminar "{0}"?</value>
+  </data>
+  <data name="Kanban_DefaultBoard" xml:space="preserve">
+    <value>Mi tablero</value>
+  </data>
+  <data name="Kanban_Column_Todo" xml:space="preserve">
+    <value>Por hacer</value>
+  </data>
+  <data name="Kanban_Column_InProgress" xml:space="preserve">
+    <value>En progreso</value>
+  </data>
+  <data name="Kanban_Column_InReview" xml:space="preserve">
+    <value>En revisión</value>
+  </data>
+  <data name="Kanban_Column_Done" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="Color_Violet" xml:space="preserve">
+    <value>Violeta</value>
+  </data>
+  <data name="Color_LightViolet" xml:space="preserve">
+    <value>Violeta claro</value>
+  </data>
+  <data name="Color_Yellow" xml:space="preserve">
+    <value>Amarillo</value>
+  </data>
+  <data name="Color_Green" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="Color_Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="Color_Pink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="Color_Orange" xml:space="preserve">
+    <value>Naranja</value>
+  </data>
+  <data name="Color_Red" xml:space="preserve">
+    <value>Rojo</value>
+  </data>
+  <data name="Color_Cyan" xml:space="preserve">
+    <value>Cian</value>
+  </data>
+  <data name="Color_Indigo" xml:space="preserve">
+    <value>Índigo</value>
+  </data>
+  <data name="Calendar_GoogleCalendar" xml:space="preserve">
+    <value>Google Calendar</value>
+  </data>
+  <data name="Calendar_GoogleCalendarMsg" xml:space="preserve">
+    <value>Conecte su cuenta de Google desde la página de Perfil para sincronizar su calendario.</value>
+  </data>
+  <data name="Calendar_SyncComplete" xml:space="preserve">
+    <value>Sincronización completada: {0} importado(s), {1} actualizado(s)</value>
+  </data>
+  <data name="Event_EndTimeError" xml:space="preserve">
+    <value>La hora de fin debe ser posterior a la hora de inicio</value>
+  </data>
+  <data name="Event_CancelChanges" xml:space="preserve">
+    <value>Cancelar cambios</value>
+  </data>
+  <data name="Event_CancelChangesConfirm" xml:space="preserve">
+    <value>¿Está seguro de que desea cancelar los cambios?</value>
+  </data>
+  <data name="Note_DeleteTitle" xml:space="preserve">
+    <value>Eliminar nota</value>
+  </data>
+  <data name="Note_DeleteConfirmMsg" xml:space="preserve">
+    <value>¿Está seguro de que desea eliminar "{0}"?</value>
+  </data>
+  <data name="Note_DeleteImageTitle" xml:space="preserve">
+    <value>Eliminar imagen</value>
+  </data>
+  <data name="Note_DeleteImageConfirm" xml:space="preserve">
+    <value>¿Está seguro de que desea eliminar esta imagen?</value>
+  </data>
+  <data name="Settings_ExportSuccess" xml:space="preserve">
+    <value>Datos exportados a:\n{0}</value>
+  </data>
+  <data name="Settings_ImportSuccess" xml:space="preserve">
+    <value>¡Datos importados con éxito!</value>
+  </data>
+  <data name="Settings_ImportError" xml:space="preserve">
+    <value>Error de importación. Verifique el formato del archivo.</value>
+  </data>
+  <data name="Settings_ImportException" xml:space="preserve">
+    <value>Error de importación: {0}</value>
+  </data>
+  <data name="Settings_ExportException" xml:space="preserve">
+    <value>Error de exportación: {0}</value>
+  </data>
+  <data name="Settings_Copyright" xml:space="preserve">
+    <value>© 2026 Flowka</value>
+  </data>
+  <data name="Profile_ConnectionError" xml:space="preserve">
+    <value>Error al conectar con {0}</value>
+  </data>
+  <data name="Task_Reopen" xml:space="preserve">
+    <value>Reabrir</value>
+  </data>
+  <data name="Task_MarkComplete" xml:space="preserve">
+    <value>Marcar como completada</value>
+  </data>
+  <data name="Shell_FollowUs" xml:space="preserve">
+    <value>Síguenos</value>
+  </data>
+  <data name="Shell_FlowIntoProductivity" xml:space="preserve">
+    <value>Flow into productivity</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Dashboard_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="Dashboard_NoUpcomingEvents" xml:space="preserve">
+    <value>No hay eventos próximos</value>
+  </data>
+  <data name="Dashboard_Calendar" xml:space="preserve">
+    <value>Calendario</value>
+  </data>
+
   <!-- Idiomas disponibles -->
   <data name="Language_French" xml:space="preserve">
     <value>Francais</value>

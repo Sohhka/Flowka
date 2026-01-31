@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Events;
 using Flowka.Core.Helpers;
@@ -85,7 +86,7 @@ public partial class DashboardViewModel : BaseViewModel
         _spotifyService = spotifyService;
         _settingsService = settingsService;
 
-        Title = "Tableau de bord";
+        Title = Localize.Get("Dashboard_Title");
         UpdateGreeting();
 
         // S'abonner aux événements
@@ -168,9 +169,9 @@ public partial class DashboardViewModel : BaseViewModel
         var hour = DateTime.Now.Hour;
         Greeting = hour switch
         {
-            < 12 => "Bonjour",
-            < 18 => "Bon après-midi",
-            _ => "Bonsoir"
+            < 12 => Localize.Get("Dashboard_Greeting_Morning"),
+            < 18 => Localize.Get("Dashboard_Greeting_Afternoon"),
+            _ => Localize.Get("Dashboard_Greeting_Evening")
         };
     }
 

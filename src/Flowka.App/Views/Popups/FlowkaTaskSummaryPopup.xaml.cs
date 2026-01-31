@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui.Views;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Models;
 
@@ -15,11 +16,11 @@ public partial class FlowkaTaskSummaryPopup : Popup
         // Priority
         var (priorityText, priorityColor) = task.Priority switch
         {
-            TaskPriority.Low => ("Basse", Color.FromArgb("#5D9E7A")),
-            TaskPriority.Medium => ("Moyenne", Color.FromArgb("#C9A25D")),
-            TaskPriority.High => ("Haute", Color.FromArgb("#D18656")),
-            TaskPriority.Critical => ("Critique", Color.FromArgb("#C75D5D")),
-            _ => ("Aucune", Color.FromArgb("#8585A0"))
+            TaskPriority.Low => (Localize.Get("Task_Priority_Low"), Color.FromArgb("#5D9E7A")),
+            TaskPriority.Medium => (Localize.Get("Task_Priority_Medium"), Color.FromArgb("#C9A25D")),
+            TaskPriority.High => (Localize.Get("Task_Priority_High"), Color.FromArgb("#D18656")),
+            TaskPriority.Critical => (Localize.Get("Task_Priority_Critical"), Color.FromArgb("#C75D5D")),
+            _ => (Localize.Get("Task_Priority_None"), Color.FromArgb("#8585A0"))
         };
         PriorityLabel.Text = priorityText;
         PriorityLabel.TextColor = priorityColor;
@@ -29,11 +30,11 @@ public partial class FlowkaTaskSummaryPopup : Popup
         // Status
         StatusLabel.Text = task.Status switch
         {
-            FlowkaTaskStatus.Todo => "A faire",
-            FlowkaTaskStatus.InProgress => "En cours",
-            FlowkaTaskStatus.InReview => "En revision",
-            FlowkaTaskStatus.Done => "Terminee",
-            _ => "A faire"
+            FlowkaTaskStatus.Todo => Localize.Get("Task_Status_Todo"),
+            FlowkaTaskStatus.InProgress => Localize.Get("Task_Status_InProgress"),
+            FlowkaTaskStatus.InReview => Localize.Get("Task_Status_InReview"),
+            FlowkaTaskStatus.Done => Localize.Get("Task_Status_Done"),
+            _ => Localize.Get("Task_Status_Todo")
         };
 
         // Description

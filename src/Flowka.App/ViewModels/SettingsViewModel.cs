@@ -120,10 +120,8 @@ public partial class SettingsViewModel : BaseViewModel
         MainThread.BeginInvokeOnMainThread(async () =>
         {
             await DialogService.ShowAlertAsync(
-                "Langue",
-                value.Code == "fr"
-                    ? "La langue a ete changee. L'application va se recharger."
-                    : "Language has been changed. The application will reload.");
+                Localize.Get("Settings_Language"),
+                Localize.Get("Settings_LanguageChanged"));
 
             if (Application.Current != null)
             {
@@ -191,13 +189,13 @@ public partial class SettingsViewModel : BaseViewModel
 
             await DialogService.ShowAlertAsync(
                 Localize.Get("Settings_Export"),
-                $"Données exportées vers:\n{filePath}");
+                Localize.Get("Settings_ExportSuccess", filePath));
         }
         catch (Exception ex)
         {
             await DialogService.ShowAlertAsync(
                 Localize.Get("Error"),
-                $"Erreur lors de l'export: {ex.Message}");
+                Localize.Get("Settings_ExportException", ex.Message));
         }
         finally
         {
@@ -238,20 +236,20 @@ public partial class SettingsViewModel : BaseViewModel
             {
                 await DialogService.ShowAlertAsync(
                     Localize.Get("Success"),
-                    "Données importées avec succès!");
+                    Localize.Get("Settings_ImportSuccess"));
             }
             else
             {
                 await DialogService.ShowAlertAsync(
                     Localize.Get("Error"),
-                    "Erreur lors de l'import. Vérifiez le format du fichier.");
+                    Localize.Get("Settings_ImportError"));
             }
         }
         catch (Exception ex)
         {
             await DialogService.ShowAlertAsync(
                 Localize.Get("Error"),
-                $"Erreur lors de l'import: {ex.Message}");
+                Localize.Get("Settings_ImportException", ex.Message));
         }
         finally
         {
@@ -282,6 +280,6 @@ public partial class SettingsViewModel : BaseViewModel
             Localize.Get("Settings_About"),
             $"Version {AppConstants.AppVersion}\n\n" +
             Localize.Get("AppTagline") + "\n\n" +
-            "© 2026 Flowka");
+            Localize.Get("Settings_Copyright"));
     }
 }

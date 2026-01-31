@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.EventDetailPage"
     x:DataType="vm:EventDetailViewModel"
     Style="{StaticResource FlowkaPage}"
@@ -14,7 +15,7 @@
             <!-- Title -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Titre" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Task_TitleLabel}" Style="{StaticResource Caption}" />
                     <Entry Text="{Binding EventTitle}"
                            Style="{StaticResource FlowkaEntry}"
                            FontSize="18"
@@ -25,7 +26,7 @@
             <!-- Description -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Description" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Event_Description}" Style="{StaticResource Caption}" />
                     <Editor Text="{Binding EventDescription}"
                             Style="{StaticResource FlowkaEditor}"
                             Placeholder="Description de l'événement..."
@@ -37,7 +38,7 @@
             <!-- Date -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Date" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Event_Date}" Style="{StaticResource Caption}" />
                     <DatePicker Date="{Binding EventDate}" />
                 </VerticalStackLayout>
             </Frame>
@@ -46,7 +47,7 @@
             <Frame Style="{StaticResource CardFrame}">
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                           Text="Toute la journée"
+                           Text="{local:Translate Calendar_AllDay}"
                            Style="{StaticResource BodyMedium}"
                            VerticalOptions="Center" />
                     <Switch Grid.Column="1"
@@ -59,12 +60,12 @@
             <Frame Style="{StaticResource CardFrame}" IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBoolConverter}}">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                     <VerticalStackLayout Grid.Column="0" Spacing="8">
-                        <Label Text="Heure de début" Style="{StaticResource Caption}" />
+                        <Label Text="{local:Translate Event_StartTime}" Style="{StaticResource Caption}" />
                         <TimePicker Time="{Binding StartTime}" />
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Column="1" Spacing="8">
-                        <Label Text="Heure de fin" Style="{StaticResource Caption}" />
+                        <Label Text="{local:Translate Event_EndTime}" Style="{StaticResource Caption}" />
                         <TimePicker Time="{Binding EndTime}" />
                     </VerticalStackLayout>
                 </Grid>
@@ -73,18 +74,18 @@
             <!-- Actions -->
             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
                 <Button Grid.Column="0"
-                        Text="Annuler"
+                        Text="{local:Translate Cancel}"
                         Style="{StaticResource GhostButton}"
                         Command="{Binding CancelCommand}" />
 
                 <Button Grid.Column="1"
-                        Text="Supprimer"
+                        Text="{local:Translate Delete}"
                         Style="{StaticResource DangerButton}"
                         Command="{Binding DeleteCommand}"
                         IsVisible="{Binding IsNewEvent, Converter={StaticResource InverseBoolConverter}}" />
 
                 <Button Grid.Column="2"
-                        Text="Enregistrer"
+                        Text="{local:Translate Save}"
                         Style="{StaticResource PrimaryButton}"
                         Command="{Binding SaveCommand}" />
             </Grid>

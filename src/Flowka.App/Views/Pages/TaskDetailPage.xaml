@@ -6,6 +6,7 @@
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
     xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.TaskDetailPage"
     x:DataType="vm:TaskDetailViewModel"
     Style="{StaticResource FlowkaPage}"
@@ -17,7 +18,7 @@
             <!-- Title -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Titre" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Task_TitleLabel}" Style="{StaticResource Caption}" />
                     <Entry Text="{Binding TaskTitle}"
                            Style="{StaticResource FlowkaEntry}"
                            FontSize="18"
@@ -28,7 +29,7 @@
             <!-- Description -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Description" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Task_Description}" Style="{StaticResource Caption}" />
                     <Editor Text="{Binding TaskDescription}"
                             Style="{StaticResource FlowkaEditor}"
                             Placeholder="Description..."
@@ -41,7 +42,7 @@
             <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                 <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Priorité" Style="{StaticResource Caption}" />
+                        <Label Text="{local:Translate Task_Priority}" Style="{StaticResource Caption}" />
                         <Picker ItemsSource="{Binding PriorityOptions}"
                                 SelectedItem="{Binding SelectedPriority}" />
                     </VerticalStackLayout>
@@ -49,7 +50,7 @@
 
                 <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Statut" Style="{StaticResource Caption}" />
+                        <Label Text="{local:Translate Task_Status}" Style="{StaticResource Caption}" />
                         <Picker ItemsSource="{Binding StatusOptions}"
                                 SelectedItem="{Binding SelectedStatus}" />
                     </VerticalStackLayout>
@@ -59,13 +60,13 @@
             <!-- Due Date -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Date d'échéance" Style="{StaticResource Caption}" />
+                    <Label Text="{local:Translate Task_DueDate}" Style="{StaticResource Caption}" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <DatePicker Grid.Column="0"
                                     Date="{Binding TaskDueDate, Converter={StaticResource NullableDateConverter}}"
                                     MinimumDate="{x:Static sys:DateTime.Today}" />
                         <Button Grid.Column="1"
-                                Text="Effacer"
+                                Text="{local:Translate Task_ClearDate}"
                                 Style="{StaticResource GhostButton}"
                                 Command="{Binding ClearDueDateCommand}" />
                     </Grid>
@@ -85,7 +86,7 @@
                                                      Size="16" />
                                 </Image.Source>
                             </Image>
-                            <Label Text="Notes liées" Style="{StaticResource TitleSmall}" />
+                            <Label Text="{local:Translate Task_LinkedNotes}" Style="{StaticResource TitleSmall}" />
                         </HorizontalStackLayout>
                         <Picker Grid.Column="1"
                                 Title="Lier une note..."
@@ -132,7 +133,7 @@
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
 
-                    <Label Text="Aucune note liée"
+                    <Label Text="{local:Translate Task_NoLinkedNotes}"
                            Style="{StaticResource Caption}"
                            HorizontalOptions="Center"
                            IsVisible="{Binding LinkedNotes.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
@@ -148,13 +149,13 @@
                         IsVisible="{Binding IsNewTask, Converter={StaticResource InverseBoolConverter}}" />
 
                 <Button Grid.Column="1"
-                        Text="Supprimer"
+                        Text="{local:Translate Delete}"
                         Style="{StaticResource DangerButton}"
                         Command="{Binding DeleteCommand}"
                         IsVisible="{Binding IsNewTask, Converter={StaticResource InverseBoolConverter}}" />
 
                 <Button Grid.Column="2"
-                        Text="Enregistrer"
+                        Text="{local:Translate Save}"
                         Style="{StaticResource PrimaryButton}"
                         Command="{Binding SaveCommand}" />
             </Grid>

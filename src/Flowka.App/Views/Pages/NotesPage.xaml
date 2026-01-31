@@ -9,15 +9,15 @@
     x:Class="Flowka.App.Views.Pages.NotesPage"
     x:DataType="vm:NotesViewModel"
     Style="{StaticResource FlowkaPage}"
-    Title="Notes">
+    Title="{local:Translate Nav_Notes}">
 
     <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="20">
 
         <!-- Header -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-            <Label Grid.Column="0" Text="Notes" Style="{StaticResource TitleLarge}" />
+            <Label Grid.Column="0" Text="{local:Translate Nav_Notes}" Style="{StaticResource TitleLarge}" />
             <Button Grid.Column="1"
-                    Text="+ Nouvelle note"
+                    Text="{local:Translate Note_NewButton}"
                     Style="{StaticResource PrimaryButton}"
                     Command="{Binding CreateNoteCommand}" />
         </Grid>
@@ -57,7 +57,7 @@
 
                 <!-- Pinned Notes Section -->
                 <VerticalStackLayout Spacing="12" IsVisible="{Binding ShowPinnedSection}">
-                    <Label Text="Épinglées" Style="{StaticResource TitleSmall}" IsVisible="{Binding PinnedNotes.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <Label Text="{local:Translate Note_Pinned}" Style="{StaticResource TitleSmall}" IsVisible="{Binding PinnedNotes.Count, Converter={StaticResource IntToBoolConverter}}" />
                     <CollectionView ItemsSource="{Binding PinnedNotes}"
                                     ItemsLayout="VerticalGrid, 3"
                                     IsVisible="{Binding PinnedNotes.Count, Converter={StaticResource IntToBoolConverter}}">
@@ -141,9 +141,9 @@
                 <!-- All Notes Section -->
                 <VerticalStackLayout Spacing="12">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" Text="Toutes les notes" Style="{StaticResource TitleSmall}" />
+                        <Label Grid.Column="0" Text="{local:Translate Note_All}" Style="{StaticResource TitleSmall}" />
                         <HorizontalStackLayout Grid.Column="1" Spacing="8">
-                            <Label Text="Trier par:" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                            <Label Text="{local:Translate Note_SortBy}" Style="{StaticResource Caption}" VerticalOptions="Center" />
                             <Picker x:Name="SortPicker"
                                     SelectedIndex="0"
                                     SelectedIndexChanged="OnSortPickerSelectedIndexChanged">

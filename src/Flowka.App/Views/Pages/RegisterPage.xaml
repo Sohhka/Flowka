@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.RegisterPage"
     x:DataType="vm:RegisterViewModel"
     Style="{StaticResource FlowkaPage}"
@@ -20,13 +21,13 @@
                 <!-- Logo et titre -->
                 <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
                     <Label
-                        Text="Flowka"
+                        Text="{local:Translate AppName}"
                         FontSize="42"
                         FontAttributes="Bold"
                         TextColor="{StaticResource Primary500}"
                         HorizontalOptions="Center" />
                     <Label
-                        Text="Créez votre compte"
+                        Text="{local:Translate Auth_CreateAccountTitle}"
                         Style="{StaticResource Subtitle}"
                         HorizontalOptions="Center" />
                 </VerticalStackLayout>
@@ -35,7 +36,7 @@
                 <Frame Style="{StaticResource CardFrameElevated}" Padding="32">
                     <VerticalStackLayout Spacing="18">
                         <Label
-                            Text="Inscription"
+                            Text="{local:Translate Auth_Register}"
                             Style="{StaticResource TitleMedium}"
                             HorizontalOptions="Center" />
 
@@ -55,7 +56,7 @@
 
                         <!-- Nom d'affichage -->
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Nom d'affichage *" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Auth_DisplayName}" Style="{StaticResource Caption}" />
                             <Entry
                                 Text="{Binding DisplayName}"
                                 Placeholder="Votre nom"
@@ -64,7 +65,7 @@
 
                         <!-- Email -->
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Email *" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Auth_Email}" Style="{StaticResource Caption}" />
                             <Entry
                                 Text="{Binding Email}"
                                 Placeholder="votre@email.com"
@@ -74,7 +75,7 @@
 
                         <!-- Mot de passe -->
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Mot de passe *" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Auth_Password}" Style="{StaticResource Caption}" />
                             <Entry
                                 Text="{Binding Password}"
                                 Placeholder="Minimum 6 caractères"
@@ -84,7 +85,7 @@
 
                         <!-- Confirmer mot de passe -->
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Confirmer le mot de passe *" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Auth_ConfirmPassword}" Style="{StaticResource Caption}" />
                             <Entry
                                 Text="{Binding ConfirmPassword}"
                                 Placeholder="Répétez le mot de passe"
@@ -94,7 +95,7 @@
 
                         <!-- Bouton inscription -->
                         <Button
-                            Text="Créer mon compte"
+                            Text="{local:Translate Auth_RegisterButton}"
                             Style="{StaticResource PrimaryButton}"
                             Command="{Binding RegisterCommand}"
                             IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
@@ -111,10 +112,10 @@
                 <!-- Lien vers connexion -->
                 <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
                     <Label
-                        Text="Déjà un compte ?"
+                        Text="{local:Translate Auth_HasAccount}"
                         Style="{StaticResource BodySmall}" />
                     <Label
-                        Text="Se connecter"
+                        Text="{local:Translate Auth_LoginHere}"
                         Style="{StaticResource BodySmall}"
                         TextColor="{StaticResource Primary500}"
                         TextDecorations="Underline">

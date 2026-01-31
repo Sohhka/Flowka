@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Models;
 using Flowka.Core.Services.Interfaces;
@@ -55,7 +56,7 @@ public partial class CalendarViewModel : BaseViewModel
         _calendarRepository = calendarRepository;
         _taskRepository = taskRepository;
         _googleCalendarService = googleCalendarService;
-        Title = "Calendrier";
+        Title = Localize.Get("Calendar_Title");
         IsGoogleCalendarConnected = _googleCalendarService.IsConnected;
     }
 
@@ -193,8 +194,8 @@ public partial class CalendarViewModel : BaseViewModel
     private async Task DeleteEventAsync(CalendarEvent evt)
     {
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer l'événement",
-            $"Voulez-vous vraiment supprimer \"{evt.Title}\" ?");
+            Localize.Get("Event_DeleteTitle"),
+            Localize.Get("Event_DeleteConfirmMsg", evt.Title));
 
         if (!confirm)
             return;
@@ -210,8 +211,8 @@ public partial class CalendarViewModel : BaseViewModel
         if (!_googleCalendarService.IsConnected)
         {
             await DialogService.ShowAlertAsync(
-                "Google Calendar",
-                "Connectez votre compte Google depuis la page Profil pour synchroniser votre calendrier.");
+                Localize.Get("Calendar_GoogleCalendar"),
+                Localize.Get("Calendar_GoogleCalendarMsg"));
             return;
         }
 
@@ -222,18 +223,18 @@ public partial class CalendarViewModel : BaseViewModel
             if (result.Success)
             {
                 await DialogService.ShowToastAsync(
-                    $"Synchronisation terminée : {result.ImportedCount} importé(s), {result.UpdatedCount} mis à jour");
+                    Localize.Get("Calendar_SyncComplete", result.ImportedCount, result.UpdatedCount));
                 await LoadDataAsync();
             }
             else
             {
-                await DialogService.ShowAlertAsync("Erreur", result.ErrorMessage ?? "Erreur de synchronisation");
+                await DialogService.ShowAlertAsync(Localize.Get("Error"), result.ErrorMessage ?? Localize.Get("Error_SyncFailed"));
             }
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Google Calendar sync error: {ex.Message}");
-            await DialogService.ShowAlertAsync("Erreur", "Impossible de synchroniser Google Calendar.");
+            await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Error_SyncGoogleFailed"));
         }
         finally
         {

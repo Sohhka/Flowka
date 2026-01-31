@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui.Views;
+using Flowka.App.Extensions;
 using Flowka.App.Views.Pages;
 using Flowka.App.Views.Popups;
 using Flowka.Core.Services.Interfaces;
@@ -16,6 +17,14 @@ public partial class AppShell : Shell
     public AppShell()
     {
         InitializeComponent();
+
+        // Set localized titles for flyout items
+        DashboardItem.Title = Localize.Get("Nav_Dashboard");
+        KanbanItem.Title = Localize.Get("Nav_Kanban");
+        CalendarItem.Title = Localize.Get("Nav_Calendar");
+        NotesItem.Title = Localize.Get("Nav_Notes");
+        ProfileItem.Title = Localize.Get("Nav_Profile");
+        SettingsItem.Title = Localize.Get("Nav_Settings");
 
         // Enregistrement des routes pour la navigation
         RegisterRoutes();
@@ -110,10 +119,10 @@ public partial class AppShell : Shell
     private async void OnLogoutClicked(object? sender, EventArgs e)
     {
         var popup = new FlowkaAlertPopup(
-            "Deconnexion",
-            "Etes-vous sur de vouloir vous deconnecter ?",
-            "Oui",
-            "Non");
+            Localize.Get("Auth_Logout"),
+            Localize.Get("Settings_LogoutConfirm"),
+            Localize.Get("Yes"),
+            Localize.Get("No"));
         var result = await this.ShowPopupAsync(popup);
 
         if (result is not true)

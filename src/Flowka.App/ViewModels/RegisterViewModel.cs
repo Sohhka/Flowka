@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Flowka.App.Extensions;
 using Flowka.Core.Services.Interfaces;
 
 namespace Flowka.App.ViewModels;
@@ -33,7 +34,7 @@ public partial class RegisterViewModel : BaseViewModel
         : base(navigationService, dialogService)
     {
         _authService = authService;
-        Title = "Créer un compte";
+        Title = Localize.Get("Auth_CreateAccountTitle");
     }
 
     [RelayCommand]
@@ -47,38 +48,38 @@ public partial class RegisterViewModel : BaseViewModel
         // Validation
         if (string.IsNullOrWhiteSpace(Email))
         {
-            ShowError("L'email est requis");
+            ShowError(Localize.Get("Error_EmailRequired"));
             return;
         }
 
         if (string.IsNullOrWhiteSpace(DisplayName))
         {
-            ShowError("Le nom d'affichage est requis");
+            ShowError(Localize.Get("Error_DisplayNameRequired"));
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Password))
         {
-            ShowError("Le mot de passe est requis");
+            ShowError(Localize.Get("Error_PasswordRequired"));
             return;
         }
 
         if (Password.Length < 6)
         {
-            ShowError("Le mot de passe doit contenir au moins 6 caractères");
+            ShowError(Localize.Get("Error_PasswordMinLength"));
             return;
         }
 
         if (Password != ConfirmPassword)
         {
-            ShowError("Les mots de passe ne correspondent pas");
+            ShowError(Localize.Get("Error_PasswordMismatch"));
             return;
         }
 
         // Vérifier la connexion internet
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
-            ShowError("Une connexion internet est requise pour créer un compte.");
+            ShowError(Localize.Get("Error_InternetRequired"));
             return;
         }
 
@@ -101,7 +102,7 @@ public partial class RegisterViewModel : BaseViewModel
             }
             else
             {
-                ShowError(result.ErrorMessage ?? "Erreur lors de l'inscription");
+                ShowError(result.ErrorMessage ?? Localize.Get("Error_RegisterFailed"));
             }
         });
     }

@@ -1,6 +1,7 @@
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Views;
+using Flowka.App.Extensions;
 using Flowka.App.Views.Popups;
 using Flowka.Core.Services.Interfaces;
 
@@ -14,15 +15,18 @@ public class DialogService : IDialogService
     private Page CurrentPage => Application.Current?.MainPage
         ?? throw new InvalidOperationException("No main page available");
 
-    public async Task<bool> ShowConfirmationAsync(string title, string message, string acceptButton = "Oui", string cancelButton = "Non")
+    public async Task<bool> ShowConfirmationAsync(string title, string message, string? acceptButton = null, string? cancelButton = null)
     {
+        acceptButton ??= Localize.Get("Yes");
+        cancelButton ??= Localize.Get("No");
         var popup = new FlowkaAlertPopup(title, message, acceptButton, cancelButton);
         var result = await CurrentPage.ShowPopupAsync(popup);
         return result is true;
     }
 
-    public async Task ShowAlertAsync(string title, string message, string buttonText = "OK")
+    public async Task ShowAlertAsync(string title, string message, string? buttonText = null)
     {
+        buttonText ??= Localize.Get("Ok");
         var popup = new FlowkaAlertPopup(title, message, buttonText);
         await CurrentPage.ShowPopupAsync(popup);
     }
@@ -41,12 +45,13 @@ public class DialogService : IDialogService
         await toast.Show();
     }
 
-    public async Task<T?> ShowActionSheetAsync<T>(string title, IEnumerable<T> options, Func<T, string> displaySelector, string? cancel = "Annuler")
+    public async Task<T?> ShowActionSheetAsync<T>(string title, IEnumerable<T> options, Func<T, string> displaySelector, string? cancel = null)
     {
+        cancel ??= Localize.Get("Cancel");
         var optionsList = options.ToList();
         var displayOptions = optionsList.Select(displaySelector).ToArray();
 
-        var popup = new FlowkaActionSheetPopup(title, displayOptions, cancel ?? "Annuler");
+        var popup = new FlowkaActionSheetPopup(title, displayOptions, cancel);
         var result = await CurrentPage.ShowPopupAsync(popup);
 
         if (result is string selected)

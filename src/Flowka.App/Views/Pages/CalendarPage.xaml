@@ -8,7 +8,7 @@
     x:Class="Flowka.App.Views.Pages.CalendarPage"
     x:DataType="vm:CalendarViewModel"
     Style="{StaticResource FlowkaPage}"
-    Title="Calendrier">
+    Title="{local:Translate Calendar_Title}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="24" RowSpacing="16">
 
@@ -27,14 +27,14 @@
             </HorizontalStackLayout>
 
             <HorizontalStackLayout Grid.Column="2" Spacing="8">
-                <Button Text="Sync Google"
+                <Button Text="{local:Translate Calendar_SyncGoogle}"
                         Style="{StaticResource GhostButton}"
                         Command="{Binding SyncGoogleCalendarCommand}"
                         IsEnabled="{Binding IsSyncing, Converter={StaticResource InverseBoolConverter}}" />
-                <Button Text="Aujourd'hui"
+                <Button Text="{local:Translate Calendar_Today}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding GoToTodayCommand}" />
-                <Button Text="+ Événement"
+                <Button Text="{local:Translate Calendar_NewEvent}"
                         Style="{StaticResource PrimaryButton}"
                         Command="{Binding CreateEventCommand}" />
             </HorizontalStackLayout>
@@ -42,13 +42,13 @@
 
         <!-- Days of week header -->
         <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="4">
-            <Label Grid.Column="0" Text="Lun" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="1" Text="Mar" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="2" Text="Mer" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="3" Text="Jeu" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="4" Text="Ven" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="5" Text="Sam" Style="{StaticResource Caption}" HorizontalOptions="Center" />
-            <Label Grid.Column="6" Text="Dim" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="0" Text="{local:Translate Calendar_Mon}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="1" Text="{local:Translate Calendar_Tue}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="2" Text="{local:Translate Calendar_Wed}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="3" Text="{local:Translate Calendar_Thu}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="4" Text="{local:Translate Calendar_Fri}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="5" Text="{local:Translate Calendar_Sat}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="6" Text="{local:Translate Calendar_Sun}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
         </Grid>
 
         <!-- Calendar Grid -->

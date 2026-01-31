@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 using Flowka.Core.Models;
 using Flowka.Core.Services.Interfaces;
@@ -52,7 +53,7 @@ public partial class EventDetailViewModel : BaseViewModel
         : base(navigationService, dialogService)
     {
         _calendarRepository = calendarRepository;
-        Title = "Événement";
+        Title = Localize.Get("Event_Title");
     }
 
     public override async Task InitializeAsync()
@@ -61,7 +62,7 @@ public partial class EventDetailViewModel : BaseViewModel
         {
             IsNewEvent = true;
             Event = new CalendarEvent();
-            Title = "Nouvel événement";
+            Title = Localize.Get("Event_NewTitle");
 
             if (!string.IsNullOrEmpty(SelectedDateParam) && DateTime.TryParse(SelectedDateParam, out var date))
             {
@@ -111,13 +112,13 @@ public partial class EventDetailViewModel : BaseViewModel
         {
             if (string.IsNullOrWhiteSpace(EventTitle))
             {
-                await DialogService.ShowAlertAsync("Erreur", "Le titre est obligatoire");
+                await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Error_RequiredField"));
                 return;
             }
 
             if (EndTime <= StartTime && !IsAllDay)
             {
-                await DialogService.ShowAlertAsync("Erreur", "L'heure de fin doit etre apres l'heure de debut");
+                await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Event_EndTimeError"));
                 return;
             }
 
@@ -145,14 +146,14 @@ public partial class EventDetailViewModel : BaseViewModel
                 }
 
                 HasChanges = false;
-                await DialogService.ShowToastAsync("Evenement enregistre");
+                await DialogService.ShowToastAsync(Localize.Get("Event_Saved"));
                 await NavigationService.GoBackAsync();
             });
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[SaveAsync Error] {ex}");
-            try { await DialogService.ShowAlertAsync("Erreur", "Impossible de sauvegarder l'evenement."); } catch { }
+            try { await DialogService.ShowAlertAsync(Localize.Get("Error"), Localize.Get("Event_SaveError")); } catch { }
         }
     }
 
@@ -163,8 +164,8 @@ public partial class EventDetailViewModel : BaseViewModel
             return;
 
         var confirm = await DialogService.ShowConfirmationAsync(
-            "Supprimer l'événement",
-            $"Voulez-vous vraiment supprimer \"{Event.Title}\" ?");
+            Localize.Get("Event_DeleteTitle"),
+            Localize.Get("Event_DeleteConfirmMsg", Event.Title));
 
         if (!confirm)
             return;
@@ -179,8 +180,8 @@ public partial class EventDetailViewModel : BaseViewModel
         if (HasChanges)
         {
             var confirm = await DialogService.ShowConfirmationAsync(
-                "Annuler les modifications",
-                "Voulez-vous vraiment annuler les modifications ?");
+                Localize.Get("Event_CancelChanges"),
+                Localize.Get("Event_CancelChangesConfirm"));
 
             if (!confirm)
                 return;

@@ -28,38 +28,38 @@
                     <!-- Total des tâches -->
                     <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Total" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Dashboard_Total}" Style="{StaticResource Caption}" />
                             <Label Text="{Binding TotalTasksCount}" Style="{StaticResource TitleMedium}" />
-                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                            <Label Text="{local:Translate Dashboard_Tasks}" Style="{StaticResource BodySmall}" />
                         </VerticalStackLayout>
                     </Frame>
 
                     <!-- Tâches terminées -->
                     <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Terminées" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Dashboard_Completed}" Style="{StaticResource Caption}" />
                             <Label Text="{Binding CompletedTasksCount}"
                                    Style="{StaticResource TitleMedium}"
                                    TextColor="{StaticResource Success}" />
-                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                            <Label Text="{local:Translate Dashboard_Tasks}" Style="{StaticResource BodySmall}" />
                         </VerticalStackLayout>
                     </Frame>
 
                     <!-- Tâches en retard -->
                     <Frame Grid.Column="2" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="En retard" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Dashboard_Overdue}" Style="{StaticResource Caption}" />
                             <Label Text="{Binding OverdueTasksCount}"
                                    Style="{StaticResource TitleMedium}"
                                    TextColor="{StaticResource Alert}" />
-                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                            <Label Text="{local:Translate Dashboard_Tasks}" Style="{StaticResource BodySmall}" />
                         </VerticalStackLayout>
                     </Frame>
 
                     <!-- Taux de complétion -->
                     <Frame Grid.Column="3" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="Progression" Style="{StaticResource Caption}" />
+                            <Label Text="{local:Translate Dashboard_Progress}" Style="{StaticResource Caption}" />
                             <Label Text="{Binding CompletionRate, StringFormat='{0:F0}%'}"
                                    Style="{StaticResource TitleMedium}"
                                    TextColor="{StaticResource Primary500}" />
@@ -72,10 +72,10 @@
 
                 <!-- Boutons d'action rapide -->
                 <HorizontalStackLayout Grid.Row="2" Spacing="12">
-                    <Button Text="Nouvelle tâche"
+                    <Button Text="{local:Translate Dashboard_NewTask}"
                             Style="{StaticResource PrimaryButton}"
                             Command="{Binding CreateTaskCommand}" />
-                    <Button Text="Nouvelle note"
+                    <Button Text="{local:Translate Dashboard_NewNote}"
                             Style="{StaticResource SecondaryButton}"
                             Command="{Binding CreateNoteCommand}" />
                 </HorizontalStackLayout>
@@ -87,7 +87,7 @@
                     <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="20">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                <Label Grid.Column="0" Text="Aujourd'hui" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                                <Label Grid.Column="0" Text="{local:Translate Dashboard_Today}" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
                                 <Frame Grid.Column="1" Style="{StaticResource Badge}" Padding="12,6" VerticalOptions="Center">
                                     <Label Text="{Binding TodayTasks.Count}" Style="{StaticResource BadgeText}" TextColor="{StaticResource White}" HorizontalOptions="Center" />
                                 </Frame>
@@ -131,7 +131,7 @@
                     <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
                         <VerticalStackLayout Spacing="20">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                <Label Grid.Column="0" Text="En retard" Style="{StaticResource TitleSmall}" TextColor="{StaticResource Alert}" VerticalOptions="Center" />
+                                <Label Grid.Column="0" Text="{local:Translate Dashboard_Overdue}" Style="{StaticResource TitleSmall}" TextColor="{StaticResource Alert}" VerticalOptions="Center" />
                                 <Frame Grid.Column="1" Style="{StaticResource Badge}" BackgroundColor="{StaticResource Alert}" Padding="12,6" VerticalOptions="Center">
                                     <Label Text="{Binding OverdueTasks.Count}" Style="{StaticResource BadgeText}" TextColor="{StaticResource White}" HorizontalOptions="Center" />
                                 </Frame>
@@ -183,10 +183,10 @@
                                                          Size="20" />
                                     </Image.Source>
                                 </Image>
-                                <Label Text="Événements à venir" Style="{StaticResource TitleSmall}" />
+                                <Label Text="{local:Translate Dashboard_UpcomingEvents}" Style="{StaticResource TitleSmall}" />
                             </HorizontalStackLayout>
                             <Button Grid.Column="1"
-                                    Text="Calendrier"
+                                    Text="{local:Translate Dashboard_Calendar}"
                                     Style="{StaticResource GhostButton}"
                                     Command="{Binding GoToCalendarCommand}" />
                         </Grid>
@@ -226,7 +226,7 @@
                                                        Style="{StaticResource Caption}"
                                                        TextColor="{StaticResource Primary500}"
                                                        IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBoolConverter}}" />
-                                                <Label Text="Toute la journée"
+                                                <Label Text="{local:Translate Dashboard_AllDay}"
                                                        Style="{StaticResource Caption}"
                                                        TextColor="{StaticResource Primary500}"
                                                        IsVisible="{Binding IsAllDay}" />
@@ -251,9 +251,9 @@
                                                      Size="20" />
                                 </Image.Source>
                             </Image>
-                            <Label Grid.Column="1" Text="Spotify" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{local:Translate Dashboard_Spotify}" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
                             <Button Grid.Column="2"
-                                    Text="Ouvrir Spotify"
+                                    Text="{local:Translate Dashboard_OpenSpotify}"
                                     Style="{StaticResource GhostButton}"
                                     Command="{Binding OpenSpotifyCommand}"
                                     IsVisible="{Binding IsSpotifyConnected}" />
@@ -274,14 +274,14 @@
                                                          Size="40" />
                                     </Image.Source>
                                 </Image>
-                                <Label Text="Connectez votre compte Spotify"
+                                <Label Text="{local:Translate Dashboard_SpotifyConnect}"
                                        Style="{StaticResource BodyMedium}"
                                        HorizontalOptions="Center" />
-                                <Label Text="Liez votre compte depuis la page Profil pour voir votre musique ici."
+                                <Label Text="{local:Translate Dashboard_SpotifyConnectMsg}"
                                        Style="{StaticResource Caption}"
                                        HorizontalTextAlignment="Center"
                                        HorizontalOptions="Center" />
-                                <Button Text="Connecter Spotify"
+                                <Button Text="{local:Translate Dashboard_SpotifyConnectButton}"
                                         Style="{StaticResource PrimaryButton}"
                                         BackgroundColor="#1DB954"
                                         HorizontalOptions="Center"
@@ -378,9 +378,9 @@
                 <Frame Grid.Row="6" Style="{StaticResource CardFrame}">
                     <VerticalStackLayout Spacing="24">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
-                            <Label Grid.Column="0" Text="Notes récentes" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                            <Label Grid.Column="0" Text="{local:Translate Dashboard_RecentNotes}" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
                             <Button Grid.Column="1"
-                                    Text="Voir tout"
+                                    Text="{local:Translate ViewAll}"
                                     Style="{StaticResource GhostButton}"
                                     Command="{Binding GoToNotesCommand}" />
                         </Grid>

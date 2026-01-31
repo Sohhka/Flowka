@@ -17,11 +17,11 @@ public interface INavigationService
 /// </summary>
 public interface IDialogService
 {
-    Task<bool> ShowConfirmationAsync(string title, string message, string acceptButton = "Oui", string cancelButton = "Non");
-    Task ShowAlertAsync(string title, string message, string buttonText = "OK");
+    Task<bool> ShowConfirmationAsync(string title, string message, string? acceptButton = null, string? cancelButton = null);
+    Task ShowAlertAsync(string title, string message, string? buttonText = null);
     Task<string?> ShowPromptAsync(string title, string message, string placeholder = "", string? initialValue = null);
     Task ShowToastAsync(string message, int durationMs = 3000);
-    Task<T?> ShowActionSheetAsync<T>(string title, IEnumerable<T> options, Func<T, string> displaySelector, string? cancel = "Annuler");
+    Task<T?> ShowActionSheetAsync<T>(string title, IEnumerable<T> options, Func<T, string> displaySelector, string? cancel = null);
 }
 
 /// <summary>

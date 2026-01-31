@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Flowka.App.Extensions;
 using Flowka.Core.Services.Interfaces;
 
 namespace Flowka.App.ViewModels;
@@ -27,7 +28,7 @@ public partial class LoginViewModel : BaseViewModel
         : base(navigationService, dialogService)
     {
         _authService = authService;
-        Title = "Connexion";
+        Title = Localize.Get("Auth_Login");
     }
 
     [RelayCommand]
@@ -42,7 +43,7 @@ public partial class LoginViewModel : BaseViewModel
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
             HasError = true;
-            ErrorMessage = "Une connexion internet est requise pour se connecter.";
+            ErrorMessage = Localize.Get("Error_InternetRequired");
             return;
         }
 
@@ -62,7 +63,7 @@ public partial class LoginViewModel : BaseViewModel
             else
             {
                 HasError = true;
-                ErrorMessage = result.ErrorMessage ?? "Erreur de connexion";
+                ErrorMessage = result.ErrorMessage ?? Localize.Get("Error_ConnectionFailed");
             }
         });
     }

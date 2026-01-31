@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Flowka.App.ViewModels"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.ProfilePage"
     x:DataType="vm:ProfileViewModel"
     Style="{StaticResource FlowkaPage}"
@@ -110,7 +111,7 @@
                     </HorizontalStackLayout>
 
                     <!-- Remove Avatar Button -->
-                    <Button Text="Supprimer la photo"
+                    <Button Text="{local:Translate Profile_RemoveAvatar}"
                             Style="{StaticResource GhostButton}"
                             TextColor="{StaticResource Alert}"
                             Command="{Binding RemoveAvatarCommand}"
@@ -122,7 +123,7 @@
             <!-- Connected Accounts -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Comptes connectés" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Profile_ConnectedAccounts}" Style="{StaticResource TitleSmall}" />
 
                     <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding ConnectedAccounts}">
                         <BindableLayout.ItemTemplate>
@@ -168,7 +169,7 @@
             <!-- Stats Section -->
             <Frame Style="{StaticResource CardFrame}">
                 <VerticalStackLayout Spacing="16">
-                    <Label Text="Statistiques" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{local:Translate Profile_Statistics}" Style="{StaticResource TitleSmall}" />
 
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
                         <Frame Grid.Column="0" Style="{StaticResource CardFrame}" Padding="16">
@@ -182,7 +183,7 @@
                                     </Image.Source>
                                 </Image>
                                 <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
-                                <Label Text="Tâches" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                                <Label Text="{local:Translate Profile_Tasks}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                             </VerticalStackLayout>
                         </Frame>
                         <Frame Grid.Column="1" Style="{StaticResource CardFrame}" Padding="16">
@@ -196,7 +197,7 @@
                                     </Image.Source>
                                 </Image>
                                 <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
-                                <Label Text="Notes" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                                <Label Text="{local:Translate Profile_Notes}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                             </VerticalStackLayout>
                         </Frame>
                         <Frame Grid.Column="2" Style="{StaticResource CardFrame}" Padding="16">
@@ -210,7 +211,7 @@
                                     </Image.Source>
                                 </Image>
                                 <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
-                                <Label Text="Événements" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                                <Label Text="{local:Translate Profile_Events}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
                             </VerticalStackLayout>
                         </Frame>
                     </Grid>

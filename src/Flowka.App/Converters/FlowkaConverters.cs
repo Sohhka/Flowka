@@ -1,4 +1,5 @@
 using System.Globalization;
+using Flowka.App.Extensions;
 using Flowka.Core.Constants;
 
 namespace Flowka.App.Converters;
@@ -71,8 +72,8 @@ public class TaskStatusToButtonTextConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is FlowkaTaskStatus status)
-            return status == FlowkaTaskStatus.Done ? "Rouvrir" : "Marquer comme terminé";
-        return "Marquer comme terminé";
+            return status == FlowkaTaskStatus.Done ? Localize.Get("Task_Reopen") : Localize.Get("Task_MarkComplete");
+        return Localize.Get("Task_MarkComplete");
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

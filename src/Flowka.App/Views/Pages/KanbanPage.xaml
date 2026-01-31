@@ -6,10 +6,11 @@
     xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    xmlns:local="clr-namespace:Flowka.App.Extensions"
     x:Class="Flowka.App.Views.Pages.KanbanPage"
     x:DataType="vm:KanbanViewModel"
     Style="{StaticResource FlowkaPage}"
-    Title="Kanban">
+    Title="{local:Translate Kanban_Title}">
 
     <Grid RowDefinitions="Auto,*" Padding="24">
 
@@ -20,7 +21,7 @@
                 <Label Text="{Binding CurrentBoard.Description}" Style="{StaticResource Subtitle}" />
             </VerticalStackLayout>
             <HorizontalStackLayout Grid.Column="1" Spacing="12">
-                <Button Text="Ajouter une colonne"
+                <Button Text="{local:Translate Kanban_AddColumn}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding AddColumnCommand}" />
             </HorizontalStackLayout>
@@ -95,7 +96,7 @@
                                 <ScrollView Grid.Row="1" Padding="12" MaximumHeightRequest="500">
                                     <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Tasks}">
                                         <BindableLayout.EmptyView>
-                                            <Label Text="Aucune tâche"
+                                            <Label Text="{local:Translate Kanban_NoTasks}"
                                                    Style="{StaticResource Caption}"
                                                    HorizontalOptions="Center"
                                                    Margin="0,20" />
@@ -210,7 +211,7 @@
 
                                 <!-- Add Task Button -->
                                 <Button Grid.Row="2"
-                                        Text="+ Ajouter une tâche"
+                                        Text="{local:Translate Kanban_AddTaskButton}"
                                         Style="{StaticResource GhostButton}"
                                         TextColor="{StaticResource Primary300}"
                                         Margin="12"
