@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="Flowka.App.Views.Popups.FlowkaActionSheetPopup"
+               Color="Transparent"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+
+    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightCardElevated}, Dark={StaticResource DarkCardElevated}}"
+           BorderColor="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+           CornerRadius="16"
+           Padding="24"
+           HasShadow="True"
+           WidthRequest="360"
+           HorizontalOptions="Center"
+           VerticalOptions="Center">
+
+        <VerticalStackLayout Spacing="12">
+            <!-- Title -->
+            <Label x:Name="TitleLabel"
+                   Style="{StaticResource TitleSmall}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,4" />
+
+            <!-- Options list -->
+            <VerticalStackLayout x:Name="OptionsContainer" Spacing="4" />
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1"
+                     Color="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                     HorizontalOptions="Fill"
+                     Margin="0,4" />
+
+            <!-- Cancel button -->
+            <Button x:Name="CancelButton"
+                    Style="{StaticResource GhostButton}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                    Clicked="OnCancelClicked" />
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

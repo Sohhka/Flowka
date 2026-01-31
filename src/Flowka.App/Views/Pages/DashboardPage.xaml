@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.DashboardPage"
+    x:DataType="vm:DashboardViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="Tableau de bord">
+
+    <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing}">
+        <ScrollView>
+            <Grid Padding="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="24">
+
+                <!-- Header avec salutation -->
+                <VerticalStackLayout Grid.Row="0" Spacing="4">
+                    <Label Text="{Binding Greeting}" Style="{StaticResource TitleLarge}" />
+                    <Label Text="Voici un aperçu de votre journée" Style="{StaticResource Subtitle}" />
+                </VerticalStackLayout>
+
+                <!-- Statistiques rapides -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+
+                    <!-- Total des tâches -->
+                    <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Total" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding TotalTasksCount}" Style="{StaticResource TitleMedium}" />
+                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Tâches terminées -->
+                    <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Terminées" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding CompletedTasksCount}"
+                                   Style="{StaticResource TitleMedium}"
+                                   TextColor="{StaticResource Success}" />
+                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Tâches en retard -->
+                    <Frame Grid.Column="2" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="En retard" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding OverdueTasksCount}"
+                                   Style="{StaticResource TitleMedium}"
+                                   TextColor="{StaticResource Alert}" />
+                            <Label Text="tâches" Style="{StaticResource BodySmall}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Taux de complétion -->
+                    <Frame Grid.Column="3" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Progression" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding CompletionRate, StringFormat='{0:F0}%'}"
+                                   Style="{StaticResource TitleMedium}"
+                                   TextColor="{StaticResource Primary500}" />
+                            <ProgressBar Progress="{Binding CompletionRate, Converter={StaticResource PercentToDecimalConverter}}"
+                                         ProgressColor="{StaticResource Primary500}"
+                                         HeightRequest="6" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Boutons d'action rapide -->
+                <HorizontalStackLayout Grid.Row="2" Spacing="12">
+                    <Button Text="Nouvelle tâche"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding CreateTaskCommand}" />
+                    <Button Text="Nouvelle note"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CreateNoteCommand}" />
+                </HorizontalStackLayout>
+
+                <!-- Tâches du jour et en retard -->
+                <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="24">
+
+                    <!-- Tâches du jour -->
+                    <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="20">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="Aujourd'hui" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                                <Frame Grid.Column="1" Style="{StaticResource Badge}" Padding="12,6" VerticalOptions="Center">
+                                    <Label Text="{Binding TodayTasks.Count}" Style="{StaticResource BadgeText}" TextColor="{StaticResource White}" HorizontalOptions="Center" />
+                                </Frame>
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding TodayTasks}"
+                                            EmptyView="Aucune tâche pour aujourd'hui">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:FlowkaTask">
+                                        <Frame Style="{StaticResource TaskCard}" Margin="0,0,0,8">
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=OpenTaskCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Frame.GestureRecognizers>
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="{Binding Status, Converter={StaticResource TaskStatusToBoolConverter}}"
+                                                          Color="{StaticResource Primary500}" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding Title}" Style="{StaticResource BodyMedium}" LineBreakMode="TailTruncation" />
+                                                    <Label Text="{Binding DueDate, StringFormat='{0:HH:mm}'}"
+                                                           Style="{StaticResource Caption}"
+                                                           IsVisible="{Binding DueDate, Converter={StaticResource IsNotNullConverter}}" />
+                                                </VerticalStackLayout>
+                                                <Frame Grid.Column="2"
+                                                       Style="{StaticResource TagFrame}"
+                                                       BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}"
+                                                       IsVisible="{Binding Priority, Converter={StaticResource PriorityToVisibilityConverter}}">
+                                                    <Label Text="{Binding Priority}" Style="{StaticResource TagLabel}" TextColor="White" />
+                                                </Frame>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Tâches en retard -->
+                    <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="20">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="En retard" Style="{StaticResource TitleSmall}" TextColor="{StaticResource Alert}" VerticalOptions="Center" />
+                                <Frame Grid.Column="1" Style="{StaticResource Badge}" BackgroundColor="{StaticResource Alert}" Padding="12,6" VerticalOptions="Center">
+                                    <Label Text="{Binding OverdueTasks.Count}" Style="{StaticResource BadgeText}" TextColor="{StaticResource White}" HorizontalOptions="Center" />
+                                </Frame>
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding OverdueTasks}"
+                                            EmptyView="Aucune tâche en retard">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:FlowkaTask">
+                                        <Frame Style="{StaticResource TaskCard}" Margin="0,0,0,8" BorderColor="{StaticResource Alert}">
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=OpenTaskCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Frame.GestureRecognizers>
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="False"
+                                                          Color="{StaticResource Alert}" />
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                    <Label Text="{Binding Title}" Style="{StaticResource BodyMedium}" LineBreakMode="TailTruncation" />
+                                                    <Label Style="{StaticResource Caption}" TextColor="{StaticResource Alert}">
+                                                        <Label.Text>
+                                                            <MultiBinding StringFormat="Échéance: {0:dd/MM}">
+                                                                <Binding Path="DueDate" />
+                                                            </MultiBinding>
+                                                        </Label.Text>
+                                                    </Label>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Événements à venir -->
+                <Frame Grid.Row="4" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                                <Image WidthRequest="20" HeightRequest="20">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Calendar}"
+                                                         FontFamily="FARegular"
+                                                         Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                         Size="20" />
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Événements à venir" Style="{StaticResource TitleSmall}" />
+                            </HorizontalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Calendrier"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding GoToCalendarCommand}" />
+                        </Grid>
+
+                        <CollectionView ItemsSource="{Binding UpcomingEvents}"
+                                        EmptyView="Aucun événement prévu"
+                                        ItemsLayout="HorizontalList"
+                                        HeightRequest="100">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:CalendarEvent">
+                                    <Frame Style="{StaticResource CardFrame}"
+                                           WidthRequest="180"
+                                           Margin="0,0,12,0"
+                                           Padding="12">
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=OpenEventCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Frame.GestureRecognizers>
+                                        <VerticalStackLayout Spacing="6">
+                                            <Label Text="{Binding Title}"
+                                                   Style="{StaticResource BodyMedium}"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" />
+                                            <HorizontalStackLayout Spacing="4">
+                                                <Image WidthRequest="12" HeightRequest="12" VerticalOptions="Center">
+                                                    <Image.Source>
+                                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.CalendarDay}"
+                                                                         FontFamily="FASolid"
+                                                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                                                         Size="12" />
+                                                    </Image.Source>
+                                                </Image>
+                                                <Label Text="{Binding StartDateTime, StringFormat='{0:dd/MM}'}"
+                                                       Style="{StaticResource Caption}" />
+                                                <Label Text="{Binding StartDateTime, StringFormat='{0:HH:mm}'}"
+                                                       Style="{StaticResource Caption}"
+                                                       TextColor="{StaticResource Primary500}"
+                                                       IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBoolConverter}}" />
+                                                <Label Text="Toute la journée"
+                                                       Style="{StaticResource Caption}"
+                                                       TextColor="{StaticResource Primary500}"
+                                                       IsVisible="{Binding IsAllDay}" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Widget Spotify -->
+                <Frame Grid.Row="5" Style="{StaticResource CardFrame}" Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Image Grid.Column="0" WidthRequest="20" HeightRequest="20" VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Spotify}"
+                                                     FontFamily="FABrands"
+                                                     Color="#1DB954"
+                                                     Size="20" />
+                                </Image.Source>
+                            </Image>
+                            <Label Grid.Column="1" Text="Spotify" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                            <Button Grid.Column="2"
+                                    Text="Ouvrir Spotify"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenSpotifyCommand}"
+                                    IsVisible="{Binding IsSpotifyConnected}" />
+                        </Grid>
+
+                        <!-- Non connecté -->
+                        <Frame IsVisible="{Binding IsSpotifyConnected, Converter={StaticResource InverseBoolConverter}}"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}"
+                               CornerRadius="12"
+                               Padding="20"
+                               HasShadow="False">
+                            <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                                <Image WidthRequest="40" HeightRequest="40" HorizontalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Spotify}"
+                                                         FontFamily="FABrands"
+                                                         Color="#1DB954"
+                                                         Size="40" />
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="Connectez votre compte Spotify"
+                                       Style="{StaticResource BodyMedium}"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Liez votre compte depuis la page Profil pour voir votre musique ici."
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="Center"
+                                       HorizontalOptions="Center" />
+                                <Button Text="Connecter Spotify"
+                                        Style="{StaticResource PrimaryButton}"
+                                        BackgroundColor="#1DB954"
+                                        HorizontalOptions="Center"
+                                        Command="{Binding ConnectSpotifyCommand}" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Connecté - Mini Player -->
+                        <Frame IsVisible="{Binding IsSpotifyConnected}"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}"
+                               CornerRadius="12"
+                               Padding="16"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <!-- Album Art placeholder -->
+                                <Frame Grid.Column="0"
+                                       CornerRadius="8"
+                                       WidthRequest="56"
+                                       HeightRequest="56"
+                                       Padding="0"
+                                       HasShadow="False"
+                                       BackgroundColor="#1DB954"
+                                       IsClippedToBounds="True">
+                                    <Image WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Music}"
+                                                             FontFamily="FASolid"
+                                                             Color="White"
+                                                             Size="24" />
+                                        </Image.Source>
+                                    </Image>
+                                </Frame>
+
+                                <!-- Track Info -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding CurrentTrack.TrackName, FallbackValue='Aucune lecture en cours'}"
+                                           Style="{StaticResource BodyMedium}"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding CurrentTrack.ArtistName, FallbackValue='Ouvrez Spotify pour lancer la musique'}"
+                                           Style="{StaticResource Caption}"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <!-- Controls -->
+                                <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                    <Image WidthRequest="24" HeightRequest="24">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.BackwardStep}"
+                                                             FontFamily="FASolid"
+                                                             Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                             Size="18" />
+                                        </Image.Source>
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SpotifyPreviousCommand}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <Frame BackgroundColor="#1DB954"
+                                           CornerRadius="20"
+                                           WidthRequest="40"
+                                           HeightRequest="40"
+                                           Padding="0"
+                                           HasShadow="False">
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SpotifyPlayPauseCommand}" />
+                                        </Frame.GestureRecognizers>
+                                        <Image WidthRequest="18" HeightRequest="18" HorizontalOptions="Center" VerticalOptions="Center">
+                                            <Image.Source>
+                                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Play}"
+                                                                 FontFamily="FASolid"
+                                                                 Color="White"
+                                                                 Size="18" />
+                                            </Image.Source>
+                                        </Image>
+                                    </Frame>
+                                    <Image WidthRequest="24" HeightRequest="24">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.ForwardStep}"
+                                                             FontFamily="FASolid"
+                                                             Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                             Size="18" />
+                                        </Image.Source>
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding SpotifyNextCommand}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Notes récentes -->
+                <Frame Grid.Row="6" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="24">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="24">
+                            <Label Grid.Column="0" Text="Notes récentes" Style="{StaticResource TitleSmall}" VerticalOptions="Center" />
+                            <Button Grid.Column="1"
+                                    Text="Voir tout"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding GoToNotesCommand}" />
+                        </Grid>
+
+                        <CollectionView ItemsSource="{Binding RecentNotes}"
+                                        EmptyView="Aucune note récente"
+                                        ItemsLayout="HorizontalList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Note">
+                                    <Frame Style="{StaticResource CardFrame}"
+                                           WidthRequest="200"
+                                           Margin="0,0,12,0">
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=OpenNoteCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Frame.GestureRecognizers>
+                                        <VerticalStackLayout Spacing="8">
+                                            <Label Text="{Binding Title}"
+                                                   Style="{StaticResource BodyMedium}"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Content}"
+                                                   Style="{StaticResource Caption}"
+                                                   MaxLines="3"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Style="{StaticResource Caption}" TextColor="{StaticResource Primary300}">
+                                                <Label.Text>
+                                                    <MultiBinding StringFormat="Modifié le {0:dd/MM/yyyy}">
+                                                        <Binding Path="UpdatedAt" />
+                                                    </MultiBinding>
+                                                </Label.Text>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

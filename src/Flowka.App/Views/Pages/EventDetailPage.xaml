@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    x:Class="Flowka.App.Views.Pages.EventDetailPage"
+    x:DataType="vm:EventDetailViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="{Binding Title}">
+
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Title -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Titre" Style="{StaticResource Caption}" />
+                    <Entry Text="{Binding EventTitle}"
+                           Style="{StaticResource FlowkaEntry}"
+                           FontSize="18"
+                           Placeholder="Titre de l'événement" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Description -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Description" Style="{StaticResource Caption}" />
+                    <Editor Text="{Binding EventDescription}"
+                            Style="{StaticResource FlowkaEditor}"
+                            Placeholder="Description de l'événement..."
+                            MinimumHeightRequest="100"
+                            AutoSize="TextChanges" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Date -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Date" Style="{StaticResource Caption}" />
+                    <DatePicker Date="{Binding EventDate}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- All Day Toggle -->
+            <Frame Style="{StaticResource CardFrame}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="Toute la journée"
+                           Style="{StaticResource BodyMedium}"
+                           VerticalOptions="Center" />
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding IsAllDay}"
+                            OnColor="{StaticResource Primary500}" />
+                </Grid>
+            </Frame>
+
+            <!-- Time Selection -->
+            <Frame Style="{StaticResource CardFrame}" IsVisible="{Binding IsAllDay, Converter={StaticResource InverseBoolConverter}}">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <VerticalStackLayout Grid.Column="0" Spacing="8">
+                        <Label Text="Heure de début" Style="{StaticResource Caption}" />
+                        <TimePicker Time="{Binding StartTime}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="8">
+                        <Label Text="Heure de fin" Style="{StaticResource Caption}" />
+                        <TimePicker Time="{Binding EndTime}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="Annuler"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding CancelCommand}" />
+
+                <Button Grid.Column="1"
+                        Text="Supprimer"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding DeleteCommand}"
+                        IsVisible="{Binding IsNewEvent, Converter={StaticResource InverseBoolConverter}}" />
+
+                <Button Grid.Column="2"
+                        Text="Enregistrer"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SaveCommand}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

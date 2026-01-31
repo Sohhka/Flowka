@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    x:Class="Flowka.App.Views.Pages.LoginPage"
+    x:DataType="vm:LoginViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ScrollView>
+            <VerticalStackLayout
+                Spacing="24"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                WidthRequest="400"
+                Padding="32">
+
+                <!-- Logo et titre -->
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label
+                        Text="Flowka"
+                        FontSize="42"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary500}"
+                        HorizontalOptions="Center" />
+                    <Label
+                        Text="Votre productivité, simplifiée"
+                        Style="{StaticResource Subtitle}"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Formulaire de connexion -->
+                <Frame Style="{StaticResource CardFrameElevated}" Padding="32">
+                    <VerticalStackLayout Spacing="20">
+                        <Label
+                            Text="Connexion"
+                            Style="{StaticResource TitleMedium}"
+                            HorizontalOptions="Center" />
+
+                        <!-- Message d'erreur -->
+                        <Frame
+                            IsVisible="{Binding HasError}"
+                            BackgroundColor="{StaticResource AlertBg}"
+                            BorderColor="{StaticResource Alert}"
+                            CornerRadius="8"
+                            Padding="12">
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                TextColor="{StaticResource Alert}"
+                                Style="{StaticResource BodySmall}"
+                                HorizontalOptions="Center" />
+                        </Frame>
+
+                        <!-- Email -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Email" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding Email}"
+                                Placeholder="votre@email.com"
+                                Keyboard="Email"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Mot de passe -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Mot de passe" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding Password}"
+                                Placeholder="Votre mot de passe"
+                                IsPassword="True"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Bouton connexion -->
+                        <Button
+                            Text="Se connecter"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                            Margin="0,8,0,0" />
+
+                        <!-- Indicateur de chargement -->
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            IsVisible="{Binding IsBusy}"
+                            HeightRequest="30" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Lien vers inscription -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label
+                        Text="Pas encore de compte ?"
+                        Style="{StaticResource BodySmall}" />
+                    <Label
+                        Text="Créer un compte"
+                        Style="{StaticResource BodySmall}"
+                        TextColor="{StaticResource Primary500}"
+                        TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToRegisterCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

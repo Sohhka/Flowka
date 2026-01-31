@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(dotnet new:*)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet workload list)",
+      "Bash(dotnet workload repair:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet msbuild:*)",
+      "Bash(where:*)",
+      "Bash(dotnet --version:*)",
+      "Bash(dotnet workload:*)",
+      "Bash(winget search:*)",
+      "Bash(dotnet build:*)",
+      "Bash(findstr:*)",
+      "Bash(more:*)",
+      "Bash(Select-String -Pattern \"error|succeeded|failed\")",
+      "Bash(Select-Object -First 20)",
+      "Bash(powershell:*)",
+      "Bash(dotnet search:*)",
+      "Bash(dotnet add package:*)",
+      "Bash(dotnet remove package:*)",
+      "Bash(dotnet remove:*)",
+      "Bash(cd:*)",
+      "Bash(dotnet publish:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(timeout:*)",
+      "Bash(find:*)"
+    ]
+  }
+}

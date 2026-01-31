@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="Flowka.App.Views.Popups.FlowkaAlertPopup"
+               Color="Transparent"
+               CanBeDismissedByTappingOutsideOfPopup="False">
+
+    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightCardElevated}, Dark={StaticResource DarkCardElevated}}"
+           BorderColor="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+           CornerRadius="16"
+           Padding="24"
+           HasShadow="True"
+           WidthRequest="400"
+           HorizontalOptions="Center"
+           VerticalOptions="Center">
+
+        <VerticalStackLayout Spacing="16">
+            <!-- Title -->
+            <Label x:Name="TitleLabel"
+                   Style="{StaticResource TitleSmall}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Message -->
+            <Label x:Name="MessageLabel"
+                   Style="{StaticResource BodyMedium}"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap" />
+
+            <!-- Buttons -->
+            <Grid x:Name="ButtonsGrid" ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button x:Name="CancelButton"
+                        Grid.Column="0"
+                        Style="{StaticResource GhostButton}"
+                        IsVisible="False"
+                        Clicked="OnCancelClicked" />
+                <Button x:Name="AcceptButton"
+                        Grid.Column="1"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnAcceptClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

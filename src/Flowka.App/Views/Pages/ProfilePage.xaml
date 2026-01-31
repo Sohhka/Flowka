@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.ProfilePage"
+    x:DataType="vm:ProfileViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="{Binding Title}">
+
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="24" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <!-- Avatar Section -->
+            <Frame Style="{StaticResource CardFrame}" Padding="24">
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+
+                    <!-- Avatar -->
+                    <Grid WidthRequest="120" HeightRequest="120" HorizontalOptions="Center">
+                        <!-- Default initials circle -->
+                        <Frame BackgroundColor="{StaticResource Primary500}"
+                               CornerRadius="60"
+                               WidthRequest="120"
+                               HeightRequest="120"
+                               HasShadow="False"
+                               Padding="0"
+                               IsVisible="{Binding AvatarPath, Converter={StaticResource IsNullConverter}}">
+                            <Label Text="{Binding UserInitials}"
+                                   TextColor="White"
+                                   FontSize="40"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Frame>
+
+                        <!-- Avatar image -->
+                        <Frame CornerRadius="60"
+                               WidthRequest="120"
+                               HeightRequest="120"
+                               HasShadow="False"
+                               Padding="0"
+                               IsClippedToBounds="True"
+                               IsVisible="{Binding AvatarPath, Converter={StaticResource IsNotNullConverter}}">
+                            <Image Source="{Binding AvatarPath}"
+                                   Aspect="AspectFill"
+                                   WidthRequest="120"
+                                   HeightRequest="120" />
+                        </Frame>
+
+                        <!-- Edit button overlay -->
+                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightCard}, Dark={StaticResource DarkCard}}"
+                               CornerRadius="16"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               HasShadow="True"
+                               Padding="0"
+                               HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Margin="0,0,4,4">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeAvatarCommand}" />
+                            </Frame.GestureRecognizers>
+                            <Image HorizontalOptions="Center" VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Camera}"
+                                                     FontFamily="FASolid"
+                                                     Color="{StaticResource Primary500}"
+                                                     Size="14" />
+                                </Image.Source>
+                            </Image>
+                        </Frame>
+                    </Grid>
+
+                    <!-- User Name -->
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding UserName}"
+                               Style="{StaticResource TitleMedium}"
+                               VerticalOptions="Center" />
+                        <Image VerticalOptions="Center" WidthRequest="14" HeightRequest="14">
+                            <Image.Source>
+                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.PenToSquare}"
+                                                 FontFamily="FASolid"
+                                                 Color="{StaticResource Primary500}"
+                                                 Size="14" />
+                            </Image.Source>
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding EditNameCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+
+                    <!-- User Email -->
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="{Binding UserEmail, TargetNullValue='Ajouter un email'}"
+                               Style="{StaticResource BodyMedium}"
+                               TextColor="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                               VerticalOptions="Center" />
+                        <Image VerticalOptions="Center" WidthRequest="12" HeightRequest="12">
+                            <Image.Source>
+                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.PenToSquare}"
+                                                 FontFamily="FASolid"
+                                                 Color="{StaticResource Primary500}"
+                                                 Size="12" />
+                            </Image.Source>
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding EditEmailCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </HorizontalStackLayout>
+
+                    <!-- Remove Avatar Button -->
+                    <Button Text="Supprimer la photo"
+                            Style="{StaticResource GhostButton}"
+                            TextColor="{StaticResource Alert}"
+                            Command="{Binding RemoveAvatarCommand}"
+                            IsVisible="{Binding AvatarPath, Converter={StaticResource IsNotNullConverter}}"
+                            HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Connected Accounts -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Comptes connectés" Style="{StaticResource TitleSmall}" />
+
+                    <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding ConnectedAccounts}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ConnectedAccount">
+                                <Frame Style="{StaticResource CardFrame}" Padding="16">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+
+                                        <!-- Provider Icon -->
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Icon}"
+                                               FontFamily="{Binding IconFontFamily}"
+                                               TextColor="{Binding IconColor}"
+                                               FontSize="24"
+                                               VerticalOptions="Center" />
+
+                                        <!-- Provider Info -->
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding ProviderName}"
+                                                   Style="{StaticResource BodyMedium}"
+                                                   FontAttributes="Bold" />
+                                            <Label Text="{Binding Description}"
+                                                   Style="{StaticResource Caption}"
+                                                   TextColor="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}" />
+                                        </VerticalStackLayout>
+
+                                        <!-- Connect/Disconnect Button -->
+                                        <Button Grid.Column="2"
+                                                Text="{Binding IsConnected, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Déconnecter|Connecter'}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                TextColor="{Binding IsConnected, Converter={StaticResource BoolToColorConverter}, ConverterParameter='Alert|Primary500'}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProfileViewModel}}, Path=ToggleConnectionCommand}"
+                                                CommandParameter="{Binding .}"
+                                                VerticalOptions="Center"
+                                                MinimumWidthRequest="100" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Stats Section -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Statistiques" Style="{StaticResource TitleSmall}" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
+                        <Frame Grid.Column="0" Style="{StaticResource CardFrame}" Padding="16">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                <Image WidthRequest="24" HeightRequest="24" HorizontalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.ListCheck}"
+                                                         FontFamily="FASolid"
+                                                         Color="{StaticResource Primary500}"
+                                                         Size="24" />
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
+                                <Label Text="Tâches" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="1" Style="{StaticResource CardFrame}" Padding="16">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                <Image WidthRequest="24" HeightRequest="24" HorizontalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.NoteSticky}"
+                                                         FontFamily="FASolid"
+                                                         Color="{StaticResource Primary500}"
+                                                         Size="24" />
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
+                                <Label Text="Notes" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        <Frame Grid.Column="2" Style="{StaticResource CardFrame}" Padding="16">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                <Image WidthRequest="24" HeightRequest="24" HorizontalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Calendar}"
+                                                         FontFamily="FARegular"
+                                                         Color="{StaticResource Primary500}"
+                                                         Size="24" />
+                                    </Image.Source>
+                                </Image>
+                                <Label Text="0" Style="{StaticResource TitleMedium}" HorizontalOptions="Center" />
+                                <Label Text="Événements" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

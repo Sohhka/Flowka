@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Flowka.App"
+    xmlns:converters="clr-namespace:Flowka.App.Converters"
+    x:Class="Flowka.App.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters -->
+            <converters:PriorityToColorConverter x:Key="PriorityToColorConverter" />
+            <converters:PriorityToVisibilityConverter x:Key="PriorityToVisibilityConverter" />
+            <converters:TaskStatusToBoolConverter x:Key="TaskStatusToBoolConverter" />
+            <converters:TaskStatusToButtonTextConverter x:Key="TaskStatusToButtonTextConverter" />
+            <converters:IsNotNullConverter x:Key="IsNotNullConverter" />
+            <converters:IsNullConverter x:Key="IsNullConverter" />
+            <converters:IsNotEmptyConverter x:Key="IsNotEmptyConverter" />
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <converters:BoolToImageConverter x:Key="BoolToImageConverter" />
+            <converters:BoolToStringConverter x:Key="BoolToStringConverter" />
+            <converters:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+            <converters:BoolToFontAttributesConverter x:Key="BoolToFontAttributesConverter" />
+            <converters:IntToBoolConverter x:Key="IntToBoolConverter" />
+            <converters:IntGreaterThanOneConverter x:Key="IntGreaterThanOneConverter" />
+            <converters:StringToColorConverter x:Key="StringToColorConverter" />
+            <converters:PercentToDecimalConverter x:Key="PercentToDecimalConverter" />
+            <converters:NullableDateConverter x:Key="NullableDateConverter" />
+            <converters:EnumToIntConverter x:Key="EnumToIntConverter" />
+            <converters:FilePathToImageSourceConverter x:Key="FilePathToImageSourceConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

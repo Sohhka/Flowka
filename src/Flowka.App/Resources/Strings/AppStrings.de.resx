@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Allgemeine Anwendung -->
+  <data name="AppName" xml:space="preserve">
+    <value>Flowka</value>
+  </data>
+  <data name="AppTagline" xml:space="preserve">
+    <value>Ihre Produktivität, vereinfacht.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Erfolg</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Suchen...</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>Keine Ergebnisse</value>
+  </data>
+  <data name="ViewAll" xml:space="preserve">
+    <value>Alle anzeigen</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+
+  <!-- Navigation -->
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Tasks" xml:space="preserve">
+    <value>Aufgaben</value>
+  </data>
+  <data name="Nav_Kanban" xml:space="preserve">
+    <value>Kanban</value>
+  </data>
+  <data name="Nav_Calendar" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="Nav_Notes" xml:space="preserve">
+    <value>Notizen</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+
+  <!-- Authentifizierung -->
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Auth_Register" xml:space="preserve">
+    <value>Registrieren</value>
+  </data>
+  <data name="Auth_Logout" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Auth_Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="Auth_EmailPlaceholder" xml:space="preserve">
+    <value>ihre@email.de</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Auth_PasswordPlaceholder" xml:space="preserve">
+    <value>Ihr Passwort</value>
+  </data>
+  <data name="Auth_ConfirmPassword" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Auth_ConfirmPasswordPlaceholder" xml:space="preserve">
+    <value>Bestätigen Sie Ihr Passwort</value>
+  </data>
+  <data name="Auth_DisplayName" xml:space="preserve">
+    <value>Anzeigename</value>
+  </data>
+  <data name="Auth_DisplayNamePlaceholder" xml:space="preserve">
+    <value>Ihr Name</value>
+  </data>
+  <data name="Auth_LoginButton" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Auth_RegisterButton" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Auth_NoAccount" xml:space="preserve">
+    <value>Noch kein Konto?</value>
+  </data>
+  <data name="Auth_HasAccount" xml:space="preserve">
+    <value>Bereits ein Konto?</value>
+  </data>
+  <data name="Auth_CreateAccount" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Auth_LoginHere" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Auth_Welcome" xml:space="preserve">
+    <value>Willkommen</value>
+  </data>
+  <data name="Auth_WelcomeBack" xml:space="preserve">
+    <value>Willkommen zurück</value>
+  </data>
+  <data name="Auth_CreateAccountTitle" xml:space="preserve">
+    <value>Ihr Konto erstellen</value>
+  </data>
+  <data name="Auth_JoinFlowka" xml:space="preserve">
+    <value>Treten Sie Flowka bei und steigern Sie Ihre Produktivität</value>
+  </data>
+
+  <!-- Dashboard -->
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Greeting_Morning" xml:space="preserve">
+    <value>Guten Morgen</value>
+  </data>
+  <data name="Dashboard_Greeting_Afternoon" xml:space="preserve">
+    <value>Guten Tag</value>
+  </data>
+  <data name="Dashboard_Greeting_Evening" xml:space="preserve">
+    <value>Guten Abend</value>
+  </data>
+  <data name="Dashboard_Overview" xml:space="preserve">
+    <value>Hier ist eine Übersicht Ihres Tages</value>
+  </data>
+  <data name="Dashboard_Total" xml:space="preserve">
+    <value>Gesamt</value>
+  </data>
+  <data name="Dashboard_Completed" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="Dashboard_Overdue" xml:space="preserve">
+    <value>Überfällig</value>
+  </data>
+  <data name="Dashboard_Progress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Dashboard_Tasks" xml:space="preserve">
+    <value>Aufgaben</value>
+  </data>
+  <data name="Dashboard_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Dashboard_NoTasksToday" xml:space="preserve">
+    <value>Keine Aufgaben für heute</value>
+  </data>
+  <data name="Dashboard_NoOverdueTasks" xml:space="preserve">
+    <value>Keine überfälligen Aufgaben</value>
+  </data>
+  <data name="Dashboard_RecentNotes" xml:space="preserve">
+    <value>Aktuelle Notizen</value>
+  </data>
+  <data name="Dashboard_NoRecentNotes" xml:space="preserve">
+    <value>Keine aktuellen Notizen</value>
+  </data>
+  <data name="Dashboard_NewTask" xml:space="preserve">
+    <value>Neue Aufgabe</value>
+  </data>
+  <data name="Dashboard_NewNote" xml:space="preserve">
+    <value>Neue Notiz</value>
+  </data>
+  <data name="Dashboard_DueDate" xml:space="preserve">
+    <value>Fälligkeitsdatum</value>
+  </data>
+
+  <!-- Aufgaben -->
+  <data name="Task_Title" xml:space="preserve">
+    <value>Aufgabentitel</value>
+  </data>
+  <data name="Task_TitlePlaceholder" xml:space="preserve">
+    <value>Titel eingeben...</value>
+  </data>
+  <data name="Task_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Task_DescriptionPlaceholder" xml:space="preserve">
+    <value>Beschreibung hinzufügen...</value>
+  </data>
+  <data name="Task_DueDate" xml:space="preserve">
+    <value>Fälligkeitsdatum</value>
+  </data>
+  <data name="Task_Priority" xml:space="preserve">
+    <value>Priorität</value>
+  </data>
+  <data name="Task_Priority_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Task_Priority_Low" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="Task_Priority_Medium" xml:space="preserve">
+    <value>Mittel</value>
+  </data>
+  <data name="Task_Priority_High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="Task_Priority_Critical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="Task_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Task_Status_Todo" xml:space="preserve">
+    <value>Zu erledigen</value>
+  </data>
+  <data name="Task_Status_InProgress" xml:space="preserve">
+    <value>In Bearbeitung</value>
+  </data>
+  <data name="Task_Status_Done" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="Task_Status_Cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Task_Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Task_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Task_CreatedAt" xml:space="preserve">
+    <value>Erstellt am</value>
+  </data>
+  <data name="Task_UpdatedAt" xml:space="preserve">
+    <value>Geändert am</value>
+  </data>
+  <data name="Task_DeleteConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie diese Aufgabe löschen möchten?</value>
+  </data>
+  <data name="Task_New" xml:space="preserve">
+    <value>Neue Aufgabe</value>
+  </data>
+  <data name="Task_Edit" xml:space="preserve">
+    <value>Aufgabe bearbeiten</value>
+  </data>
+
+  <!-- Notizen -->
+  <data name="Note_Title" xml:space="preserve">
+    <value>Notiztitel</value>
+  </data>
+  <data name="Note_TitlePlaceholder" xml:space="preserve">
+    <value>Notiztitel</value>
+  </data>
+  <data name="Note_ContentPlaceholder" xml:space="preserve">
+    <value>Beginnen Sie zu schreiben...</value>
+  </data>
+  <data name="Note_Pin" xml:space="preserve">
+    <value>Anheften</value>
+  </data>
+  <data name="Note_Unpin" xml:space="preserve">
+    <value>Lösen</value>
+  </data>
+  <data name="Note_Favorite" xml:space="preserve">
+    <value>Zu Favoriten hinzufügen</value>
+  </data>
+  <data name="Note_Unfavorite" xml:space="preserve">
+    <value>Aus Favoriten entfernen</value>
+  </data>
+  <data name="Note_Folder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Note_CreatedAt" xml:space="preserve">
+    <value>Erstellt am {0:dd.MM.yyyy um HH:mm}</value>
+  </data>
+  <data name="Note_UpdatedAt" xml:space="preserve">
+    <value>Geändert am {0:dd.MM.yyyy um HH:mm}</value>
+  </data>
+  <data name="Note_DeleteConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie diese Notiz löschen möchten?</value>
+  </data>
+  <data name="Note_New" xml:space="preserve">
+    <value>Neue Notiz</value>
+  </data>
+  <data name="Note_Edit" xml:space="preserve">
+    <value>Notiz bearbeiten</value>
+  </data>
+  <data name="Note_NoNotes" xml:space="preserve">
+    <value>Keine Notizen</value>
+  </data>
+  <data name="Note_Pinned" xml:space="preserve">
+    <value>Angeheftet</value>
+  </data>
+  <data name="Note_All" xml:space="preserve">
+    <value>Alle Notizen</value>
+  </data>
+  <data name="Note_Favorites" xml:space="preserve">
+    <value>Favoriten</value>
+  </data>
+
+  <!-- Kanban -->
+  <data name="Kanban_Title" xml:space="preserve">
+    <value>Kanban</value>
+  </data>
+  <data name="Kanban_AddColumn" xml:space="preserve">
+    <value>Spalte hinzufügen</value>
+  </data>
+  <data name="Kanban_AddTask" xml:space="preserve">
+    <value>Aufgabe hinzufügen</value>
+  </data>
+  <data name="Kanban_ColumnName" xml:space="preserve">
+    <value>Spaltenname</value>
+  </data>
+  <data name="Kanban_ColumnNamePlaceholder" xml:space="preserve">
+    <value>Name eingeben...</value>
+  </data>
+  <data name="Kanban_DeleteColumn" xml:space="preserve">
+    <value>Spalte löschen</value>
+  </data>
+  <data name="Kanban_DeleteColumnConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie diese Spalte und alle ihre Aufgaben löschen möchten?</value>
+  </data>
+  <data name="Kanban_NoTasks" xml:space="preserve">
+    <value>Keine Aufgaben</value>
+  </data>
+  <data name="Kanban_DragHint" xml:space="preserve">
+    <value>Ziehen und ablegen zum Neuordnen</value>
+  </data>
+
+  <!-- Kalender -->
+  <data name="Calendar_Title" xml:space="preserve">
+    <value>Kalender</value>
+  </data>
+  <data name="Calendar_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Calendar_Day" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Calendar_Week" xml:space="preserve">
+    <value>Woche</value>
+  </data>
+  <data name="Calendar_Month" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="Calendar_Year" xml:space="preserve">
+    <value>Jahr</value>
+  </data>
+  <data name="Calendar_AddEvent" xml:space="preserve">
+    <value>Ereignis hinzufügen</value>
+  </data>
+  <data name="Calendar_Event" xml:space="preserve">
+    <value>Ereignis</value>
+  </data>
+  <data name="Calendar_EventTitle" xml:space="preserve">
+    <value>Ereignistitel</value>
+  </data>
+  <data name="Calendar_EventTitlePlaceholder" xml:space="preserve">
+    <value>Titel eingeben...</value>
+  </data>
+  <data name="Calendar_StartDate" xml:space="preserve">
+    <value>Startdatum</value>
+  </data>
+  <data name="Calendar_EndDate" xml:space="preserve">
+    <value>Enddatum</value>
+  </data>
+  <data name="Calendar_AllDay" xml:space="preserve">
+    <value>Ganztägig</value>
+  </data>
+  <data name="Calendar_Reminder" xml:space="preserve">
+    <value>Erinnerung</value>
+  </data>
+  <data name="Calendar_NoEvents" xml:space="preserve">
+    <value>Keine Ereignisse</value>
+  </data>
+  <data name="Calendar_DeleteEventConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie dieses Ereignis löschen möchten?</value>
+  </data>
+
+  <!-- Projekte -->
+  <data name="Project_Title" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Project_Name" xml:space="preserve">
+    <value>Projektname</value>
+  </data>
+  <data name="Project_NamePlaceholder" xml:space="preserve">
+    <value>Name eingeben...</value>
+  </data>
+  <data name="Project_Description" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Project_Color" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="Project_New" xml:space="preserve">
+    <value>Neues Projekt</value>
+  </data>
+  <data name="Project_NoProjects" xml:space="preserve">
+    <value>Keine Projekte</value>
+  </data>
+  <data name="Project_DeleteConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie dieses Projekt löschen möchten?</value>
+  </data>
+  <data name="Project_All" xml:space="preserve">
+    <value>Alle Projekte</value>
+  </data>
+
+  <!-- Profil -->
+  <data name="Profile_Title" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Profile_DefaultName" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Profile_EditName" xml:space="preserve">
+    <value>Name bearbeiten</value>
+  </data>
+  <data name="Profile_NamePlaceholder" xml:space="preserve">
+    <value>Ihr Name</value>
+  </data>
+  <data name="Profile_EditEmail" xml:space="preserve">
+    <value>E-Mail bearbeiten</value>
+  </data>
+  <data name="Profile_EmailPlaceholder" xml:space="preserve">
+    <value>ihre@email.de</value>
+  </data>
+  <data name="Profile_AvatarUpdated" xml:space="preserve">
+    <value>Profilbild aktualisiert</value>
+  </data>
+  <data name="Profile_RemoveAvatar" xml:space="preserve">
+    <value>Foto entfernen</value>
+  </data>
+  <data name="Profile_RemoveAvatarConfirm" xml:space="preserve">
+    <value>Möchten Sie Ihr Profilbild entfernen?</value>
+  </data>
+  <data name="Profile_AvatarRemoved" xml:space="preserve">
+    <value>Profilbild entfernt</value>
+  </data>
+  <data name="Profile_Google_Description" xml:space="preserve">
+    <value>Mit Google Kalender synchronisieren</value>
+  </data>
+  <data name="Profile_GitHub_Description" xml:space="preserve">
+    <value>Ihre GitHub-Projekte verknüpfen</value>
+  </data>
+  <data name="Profile_Spotify_Description" xml:space="preserve">
+    <value>Konzentrationsmusik</value>
+  </data>
+  <data name="Profile_Connect" xml:space="preserve">
+    <value>{0} verbinden</value>
+  </data>
+  <data name="Profile_ConnectComingSoon" xml:space="preserve">
+    <value>Diese Funktion wird bald verfügbar sein.</value>
+  </data>
+  <data name="Profile_ConnectPrompt" xml:space="preserve">
+    <value>Geben Sie Ihre {0}-E-Mail-Adresse ein, um Ihr Konto zu verknüpfen</value>
+  </data>
+  <data name="Profile_Connected" xml:space="preserve">
+    <value>{0} erfolgreich verbunden</value>
+  </data>
+  <data name="Profile_Disconnect" xml:space="preserve">
+    <value>Trennen</value>
+  </data>
+  <data name="Profile_DisconnectConfirm" xml:space="preserve">
+    <value>Möchten Sie Ihr {0}-Konto trennen?</value>
+  </data>
+  <data name="Profile_Disconnected" xml:space="preserve">
+    <value>{0}-Konto getrennt</value>
+  </data>
+  <data name="Task_Status_InReview" xml:space="preserve">
+    <value>In Überprüfung</value>
+  </data>
+
+  <!-- Einstellungen -->
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Erscheinungsbild</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Settings_Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Settings_Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Settings_Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings_Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="Settings_Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>Daten</value>
+  </data>
+  <data name="Settings_Export" xml:space="preserve">
+    <value>Daten exportieren</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Daten importieren</value>
+  </data>
+  <data name="Settings_ClearData" xml:space="preserve">
+    <value>Daten löschen</value>
+  </data>
+  <data name="Settings_ClearDataConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie alle Daten löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="Settings_Notifications" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <data name="Settings_EnableNotifications" xml:space="preserve">
+    <value>Benachrichtigungen aktivieren</value>
+  </data>
+  <data name="Settings_Reminders" xml:space="preserve">
+    <value>Erinnerungen</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Settings_Help" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="Settings_Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Settings_PrivacyPolicy" xml:space="preserve">
+    <value>Datenschutzrichtlinie</value>
+  </data>
+  <data name="Settings_TermsOfService" xml:space="preserve">
+    <value>Nutzungsbedingungen</value>
+  </data>
+  <data name="Settings_Logout" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Settings_LogoutConfirm" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie sich abmelden möchten?</value>
+  </data>
+
+  <!-- Datum und Uhrzeit -->
+  <data name="Date_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Date_Yesterday" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="Date_Tomorrow" xml:space="preserve">
+    <value>Morgen</value>
+  </data>
+  <data name="Date_ThisWeek" xml:space="preserve">
+    <value>Diese Woche</value>
+  </data>
+  <data name="Date_NextWeek" xml:space="preserve">
+    <value>Nächste Woche</value>
+  </data>
+  <data name="Date_ThisMonth" xml:space="preserve">
+    <value>Dieser Monat</value>
+  </data>
+  <data name="Date_Format" xml:space="preserve">
+    <value>dd.MM.yyyy</value>
+  </data>
+  <data name="DateTime_Format" xml:space="preserve">
+    <value>dd.MM.yyyy HH:mm</value>
+  </data>
+
+  <!-- Fehlermeldungen -->
+  <data name="Error_Generic" xml:space="preserve">
+    <value>Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.</value>
+  </data>
+  <data name="Error_Network" xml:space="preserve">
+    <value>Verbindungsfehler. Überprüfen Sie Ihre Internetverbindung.</value>
+  </data>
+  <data name="Error_InvalidEmail" xml:space="preserve">
+    <value>Ungültige E-Mail-Adresse.</value>
+  </data>
+  <data name="Error_InvalidPassword" xml:space="preserve">
+    <value>Ungültiges Passwort. Es muss mindestens 6 Zeichen enthalten.</value>
+  </data>
+  <data name="Error_PasswordMismatch" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Error_EmailExists" xml:space="preserve">
+    <value>Diese E-Mail-Adresse wird bereits verwendet.</value>
+  </data>
+  <data name="Error_LoginFailed" xml:space="preserve">
+    <value>Anmeldung fehlgeschlagen. Überprüfen Sie Ihre Anmeldedaten.</value>
+  </data>
+  <data name="Error_RequiredField" xml:space="preserve">
+    <value>Dieses Feld ist erforderlich.</value>
+  </data>
+  <data name="Error_SaveFailed" xml:space="preserve">
+    <value>Speichern fehlgeschlagen.</value>
+  </data>
+  <data name="Error_DeleteFailed" xml:space="preserve">
+    <value>Löschen fehlgeschlagen.</value>
+  </data>
+  <data name="Error_LoadFailed" xml:space="preserve">
+    <value>Laden der Daten fehlgeschlagen.</value>
+  </data>
+
+  <!-- Erfolgsmeldungen -->
+  <data name="Success_Saved" xml:space="preserve">
+    <value>Erfolgreich gespeichert.</value>
+  </data>
+  <data name="Success_Deleted" xml:space="preserve">
+    <value>Erfolgreich gelöscht.</value>
+  </data>
+  <data name="Success_Updated" xml:space="preserve">
+    <value>Erfolgreich aktualisiert.</value>
+  </data>
+  <data name="Success_Created" xml:space="preserve">
+    <value>Erfolgreich erstellt.</value>
+  </data>
+  <data name="Success_LoggedIn" xml:space="preserve">
+    <value>Erfolgreich angemeldet.</value>
+  </data>
+  <data name="Success_LoggedOut" xml:space="preserve">
+    <value>Erfolgreich abgemeldet.</value>
+  </data>
+  <data name="Success_Registered" xml:space="preserve">
+    <value>Konto erfolgreich erstellt.</value>
+  </data>
+
+  <!-- Verfügbare Sprachen -->
+  <data name="Language_French" xml:space="preserve">
+    <value>Français</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_Spanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_Chinese" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Deutsch</value>
+  </data>
+  <data name="Language_Italian" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_Portuguese" xml:space="preserve">
+    <value>Português</value>
+  </data>
+  <data name="Language_Japanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+
+</root>

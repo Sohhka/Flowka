@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               xmlns:fa="clr-namespace:Flowka.App.Helpers"
+               x:Class="Flowka.App.Views.Popups.FlowkaTaskSummaryPopup"
+               Color="Transparent"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+
+    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightCardElevated}, Dark={StaticResource DarkCardElevated}}"
+           BorderColor="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+           CornerRadius="16"
+           Padding="24"
+           HasShadow="True"
+           WidthRequest="440"
+           HorizontalOptions="Center"
+           VerticalOptions="Center">
+
+        <VerticalStackLayout Spacing="16">
+            <!-- Priority bar -->
+            <BoxView x:Name="PriorityBar"
+                     HeightRequest="4"
+                     CornerRadius="2"
+                     HorizontalOptions="Fill" />
+
+            <!-- Title -->
+            <Label x:Name="TitleLabel"
+                   Style="{StaticResource TitleSmall}"
+                   LineBreakMode="WordWrap" />
+
+            <!-- Description -->
+            <Label x:Name="DescriptionLabel"
+                   Style="{StaticResource BodyMedium}"
+                   LineBreakMode="WordWrap"
+                   MaxLines="6" />
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1"
+                     Color="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+                     HorizontalOptions="Fill" />
+
+            <!-- Info rows -->
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                <!-- Priority -->
+                <Image Grid.Row="0" Grid.Column="0" WidthRequest="16" HeightRequest="16" VerticalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Flag}"
+                                         FontFamily="FASolid"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="14" />
+                    </Image.Source>
+                </Image>
+                <Label x:Name="PriorityLabel" Grid.Row="0" Grid.Column="1"
+                       Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+
+                <!-- Status -->
+                <Image Grid.Row="1" Grid.Column="0" WidthRequest="16" HeightRequest="16" VerticalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.CircleCheck}"
+                                         FontFamily="FASolid"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="14" />
+                    </Image.Source>
+                </Image>
+                <Label x:Name="StatusLabel" Grid.Row="1" Grid.Column="1"
+                       Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+
+                <!-- Due date -->
+                <Image x:Name="DueDateIcon" Grid.Row="2" Grid.Column="0" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" IsVisible="False">
+                    <Image.Source>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Calendar}"
+                                         FontFamily="FARegular"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="14" />
+                    </Image.Source>
+                </Image>
+                <Label x:Name="DueDateLabel" Grid.Row="2" Grid.Column="1"
+                       Style="{StaticResource BodyMedium}" VerticalOptions="Center" IsVisible="False" />
+
+                <!-- Tags -->
+                <Image x:Name="TagsIcon" Grid.Row="3" Grid.Column="0" WidthRequest="16" HeightRequest="16" VerticalOptions="Center" IsVisible="False">
+                    <Image.Source>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Tags}"
+                                         FontFamily="FASolid"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="14" />
+                    </Image.Source>
+                </Image>
+                <Label x:Name="TagsLabel" Grid.Row="3" Grid.Column="1"
+                       Style="{StaticResource Caption}" VerticalOptions="Center" IsVisible="False" />
+            </Grid>
+
+            <!-- Image preview -->
+            <Grid x:Name="ImageGrid" IsVisible="False" HeightRequest="80">
+                <Frame CornerRadius="8" Padding="0" HasShadow="False" IsClippedToBounds="True"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}">
+                    <Image x:Name="TaskImage"
+                           Aspect="AspectFill"
+                           HeightRequest="80" />
+                </Frame>
+                <Frame x:Name="ImageCountBadge"
+                       BackgroundColor="{StaticResource Primary700}"
+                       CornerRadius="10"
+                       Padding="6,2"
+                       HasShadow="False"
+                       HorizontalOptions="End"
+                       VerticalOptions="End"
+                       Margin="6"
+                       IsVisible="False">
+                    <Label x:Name="ImageCountLabel"
+                           Style="{StaticResource Caption}"
+                           TextColor="White"
+                           FontAttributes="Bold" />
+                </Frame>
+            </Grid>
+
+            <!-- Close button -->
+            <Button Text="Fermer"
+                    Style="{StaticResource GhostButton}"
+                    HorizontalOptions="Fill"
+                    Clicked="OnCloseClicked" />
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

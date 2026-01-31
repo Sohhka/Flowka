@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.TaskDetailPage"
+    x:DataType="vm:TaskDetailViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="{Binding Title}">
+
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Title -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Titre" Style="{StaticResource Caption}" />
+                    <Entry Text="{Binding TaskTitle}"
+                           Style="{StaticResource FlowkaEntry}"
+                           FontSize="18"
+                           Placeholder="Titre de la tâche" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Description -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Description" Style="{StaticResource Caption}" />
+                    <Editor Text="{Binding TaskDescription}"
+                            Style="{StaticResource FlowkaEditor}"
+                            Placeholder="Description..."
+                            MinimumHeightRequest="100"
+                            AutoSize="TextChanges" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Priority & Status -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Priorité" Style="{StaticResource Caption}" />
+                        <Picker ItemsSource="{Binding PriorityOptions}"
+                                SelectedItem="{Binding SelectedPriority}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Statut" Style="{StaticResource Caption}" />
+                        <Picker ItemsSource="{Binding StatusOptions}"
+                                SelectedItem="{Binding SelectedStatus}" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Due Date -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Date d'échéance" Style="{StaticResource Caption}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <DatePicker Grid.Column="0"
+                                    Date="{Binding TaskDueDate, Converter={StaticResource NullableDateConverter}}"
+                                    MinimumDate="{x:Static sys:DateTime.Today}" />
+                        <Button Grid.Column="1"
+                                Text="Effacer"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding ClearDueDateCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Linked Notes -->
+            <Frame Style="{StaticResource CardFrame}" IsVisible="{Binding IsNewTask, Converter={StaticResource InverseBoolConverter}}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                            <Image WidthRequest="16" HeightRequest="16">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Link}"
+                                                     FontFamily="FASolid"
+                                                     Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                     Size="16" />
+                                </Image.Source>
+                            </Image>
+                            <Label Text="Notes liées" Style="{StaticResource TitleSmall}" />
+                        </HorizontalStackLayout>
+                        <Picker Grid.Column="1"
+                                Title="Lier une note..."
+                                ItemsSource="{Binding AvailableNotes}"
+                                ItemDisplayBinding="{Binding Title}"
+                                SelectedIndexChanged="OnNotePickerSelectedIndexChanged"
+                                WidthRequest="200" />
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding LinkedNotes}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Note">
+                                <Frame Style="{StaticResource CardFrame}" Padding="12">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Title}"
+                                               Style="{StaticResource BodyMedium}"
+                                               VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaskDetailViewModel}}, Path=OpenLinkedNoteCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                        <Image Grid.Column="1"
+                                               WidthRequest="16"
+                                               HeightRequest="16"
+                                               VerticalOptions="Center">
+                                            <Image.Source>
+                                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Xmark}"
+                                                                 FontFamily="FASolid"
+                                                                 Color="{StaticResource Alert}"
+                                                                 Size="16" />
+                                            </Image.Source>
+                                            <Image.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaskDetailViewModel}}, Path=UnlinkNoteCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Image.GestureRecognizers>
+                                        </Image>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <Label Text="Aucune note liée"
+                           Style="{StaticResource Caption}"
+                           HorizontalOptions="Center"
+                           IsVisible="{Binding LinkedNotes.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="{Binding Task.Status, Converter={StaticResource TaskStatusToButtonTextConverter}}"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ToggleCompletionCommand}"
+                        IsVisible="{Binding IsNewTask, Converter={StaticResource InverseBoolConverter}}" />
+
+                <Button Grid.Column="1"
+                        Text="Supprimer"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding DeleteCommand}"
+                        IsVisible="{Binding IsNewTask, Converter={StaticResource InverseBoolConverter}}" />
+
+                <Button Grid.Column="2"
+                        Text="Enregistrer"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding SaveCommand}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

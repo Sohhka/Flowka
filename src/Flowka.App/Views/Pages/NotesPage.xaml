@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.NotesPage"
+    x:DataType="vm:NotesViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="Notes">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="20">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <Label Grid.Column="0" Text="Notes" Style="{StaticResource TitleLarge}" />
+            <Button Grid.Column="1"
+                    Text="+ Nouvelle note"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding CreateNoteCommand}" />
+        </Grid>
+
+        <!-- Search bar -->
+        <Frame Grid.Row="1" Style="{StaticResource CardFrame}" Padding="12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <Image Grid.Column="0" WidthRequest="18" HeightRequest="18" VerticalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.MagnifyingGlass}"
+                                         FontFamily="FASolid"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="18" />
+                    </Image.Source>
+                </Image>
+                <Entry Grid.Column="1"
+                       Text="{Binding SearchQuery}"
+                       Placeholder="Rechercher une note..."
+                       Style="{StaticResource FlowkaEntry}" />
+                <Button Grid.Column="2"
+                        Style="{StaticResource GhostButton}"
+                        IsVisible="{Binding SearchQuery, Converter={StaticResource IsNotEmptyConverter}}"
+                        Command="{Binding ClearSearchCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Xmark}"
+                                         FontFamily="FASolid"
+                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                         Size="14" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </Frame>
+
+        <!-- Notes Grid -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Spacing="24">
+
+                <!-- Pinned Notes Section -->
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding ShowPinnedSection}">
+                    <Label Text="Épinglées" Style="{StaticResource TitleSmall}" IsVisible="{Binding PinnedNotes.Count, Converter={StaticResource IntToBoolConverter}}" />
+                    <CollectionView ItemsSource="{Binding PinnedNotes}"
+                                    ItemsLayout="VerticalGrid, 3"
+                                    IsVisible="{Binding PinnedNotes.Count, Converter={StaticResource IntToBoolConverter}}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Note">
+                                <Frame Style="{StaticResource CardFrame}"
+                                       Margin="8"
+                                       MinimumHeightRequest="150">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=OpenNoteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            NumberOfTapsRequired="1" />
+                                    </Frame.GestureRecognizers>
+
+                                    <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="8">
+                                        <!-- Header with pin icon -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Title}"
+                                                   Style="{StaticResource BodyMedium}"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Image Grid.Column="1" WidthRequest="14" HeightRequest="14">
+                                                <Image.Source>
+                                                    <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Thumbtack}"
+                                                                     FontFamily="FASolid"
+                                                                     Color="{StaticResource Primary500}"
+                                                                     Size="14" />
+                                                </Image.Source>
+                                            </Image>
+                                        </Grid>
+
+                                        <!-- Content preview -->
+                                        <Label Grid.Row="1"
+                                               Text="{Binding Content}"
+                                               Style="{StaticResource Caption}"
+                                               MaxLines="3"
+                                               LineBreakMode="TailTruncation" />
+
+                                        <!-- Image thumbnail -->
+                                        <Grid Grid.Row="2"
+                                              IsVisible="{Binding HasImages}"
+                                              HeightRequest="60">
+                                            <Frame CornerRadius="6" Padding="0" HasShadow="False" IsClippedToBounds="True"
+                                                   BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}">
+                                                <Image Source="{Binding FirstImagePath, Converter={StaticResource FilePathToImageSourceConverter}}"
+                                                       Aspect="AspectFill"
+                                                       HeightRequest="60" />
+                                            </Frame>
+                                            <Frame BackgroundColor="{StaticResource Primary700}"
+                                                   CornerRadius="10"
+                                                   Padding="6,2"
+                                                   HasShadow="False"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="End"
+                                                   Margin="4"
+                                                   IsVisible="{Binding ImageCount, Converter={StaticResource IntToBoolConverter}}">
+                                                <Label Text="{Binding ImageCount, StringFormat='+{0}'}"
+                                                       Style="{StaticResource Caption}"
+                                                       TextColor="White"
+                                                       FontAttributes="Bold" />
+                                            </Frame>
+                                        </Grid>
+
+                                        <!-- Footer -->
+                                        <Label Grid.Row="3" Style="{StaticResource Caption}" TextColor="{StaticResource Primary300}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0:dd/MM/yyyy HH:mm}">
+                                                    <Binding Path="UpdatedAt" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- All Notes Section -->
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Toutes les notes" Style="{StaticResource TitleSmall}" />
+                        <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Trier par:" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                            <Picker x:Name="SortPicker"
+                                    SelectedIndex="0"
+                                    SelectedIndexChanged="OnSortPickerSelectedIndexChanged">
+                                <Picker.Items>
+                                    <x:String>Date de modification</x:String>
+                                    <x:String>Date de création</x:String>
+                                    <x:String>Titre</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding FilteredNotes}"
+                                    ItemsLayout="VerticalGrid, 3"
+                                    EmptyView="Aucune note trouvée">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Note">
+                                <Frame Style="{StaticResource CardFrame}"
+                                       Margin="8"
+                                       MinimumHeightRequest="150">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=OpenNoteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            NumberOfTapsRequired="1" />
+                                    </Frame.GestureRecognizers>
+
+                                    <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="8">
+                                        <!-- Header -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Title}"
+                                                   Style="{StaticResource BodyMedium}"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Grid.Column="1"
+                                                   Text="&#xf005;"
+                                                   FontFamily="{Binding IsFavorite, Converter={StaticResource BoolToStringConverter}, ConverterParameter='FASolid|FARegular'}"
+                                                   FontSize="16"
+                                                   TextColor="{StaticResource Warning}"
+                                                   VerticalOptions="Center">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=ToggleFavoriteCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                            <Label Grid.Column="2"
+                                                   Text="&#xf08d;"
+                                                   FontFamily="FASolid"
+                                                   FontSize="14"
+                                                   TextColor="{Binding IsPinned, Converter={StaticResource BoolToColorConverter}, ConverterParameter='Primary500|LightTextMuted'}"
+                                                   VerticalOptions="Center">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NotesViewModel}}, Path=TogglePinCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                        </Grid>
+
+                                        <!-- Content preview -->
+                                        <Label Grid.Row="1"
+                                               Text="{Binding Content}"
+                                               Style="{StaticResource Caption}"
+                                               MaxLines="3"
+                                               LineBreakMode="TailTruncation" />
+
+                                        <!-- Image thumbnail -->
+                                        <Grid Grid.Row="2"
+                                              IsVisible="{Binding HasImages}"
+                                              HeightRequest="60">
+                                            <Frame CornerRadius="6" Padding="0" HasShadow="False" IsClippedToBounds="True"
+                                                   BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}">
+                                                <Image Source="{Binding FirstImagePath, Converter={StaticResource FilePathToImageSourceConverter}}"
+                                                       Aspect="AspectFill"
+                                                       HeightRequest="60" />
+                                            </Frame>
+                                            <Frame BackgroundColor="{StaticResource Primary700}"
+                                                   CornerRadius="10"
+                                                   Padding="6,2"
+                                                   HasShadow="False"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="End"
+                                                   Margin="4"
+                                                   IsVisible="{Binding ImageCount, Converter={StaticResource IntToBoolConverter}}">
+                                                <Label Text="{Binding ImageCount, StringFormat='+{0}'}"
+                                                       Style="{StaticResource Caption}"
+                                                       TextColor="White"
+                                                       FontAttributes="Bold" />
+                                            </Frame>
+                                        </Grid>
+
+                                        <!-- Footer -->
+                                        <HorizontalStackLayout Grid.Row="3" Spacing="8">
+                                            <Label Style="{StaticResource Caption}" TextColor="{StaticResource Primary300}">
+                                                <Label.Text>
+                                                    <MultiBinding StringFormat="{}{0:dd/MM/yyyy}">
+                                                        <Binding Path="UpdatedAt" />
+                                                    </MultiBinding>
+                                                </Label.Text>
+                                            </Label>
+                                            <Label Text="{Binding WordCount, StringFormat='{0} mots'}"
+                                                   Style="{StaticResource Caption}" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="2"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+    </Grid>
+
+</ContentPage>

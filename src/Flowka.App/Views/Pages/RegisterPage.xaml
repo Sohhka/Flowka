@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    x:Class="Flowka.App.Views.Pages.RegisterPage"
+    x:DataType="vm:RegisterViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout
+                Spacing="24"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                WidthRequest="450"
+                Padding="32">
+
+                <!-- Logo et titre -->
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label
+                        Text="Flowka"
+                        FontSize="42"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource Primary500}"
+                        HorizontalOptions="Center" />
+                    <Label
+                        Text="Créez votre compte"
+                        Style="{StaticResource Subtitle}"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Formulaire d'inscription -->
+                <Frame Style="{StaticResource CardFrameElevated}" Padding="32">
+                    <VerticalStackLayout Spacing="18">
+                        <Label
+                            Text="Inscription"
+                            Style="{StaticResource TitleMedium}"
+                            HorizontalOptions="Center" />
+
+                        <!-- Message d'erreur -->
+                        <Frame
+                            IsVisible="{Binding HasError}"
+                            BackgroundColor="{StaticResource AlertBg}"
+                            BorderColor="{StaticResource Alert}"
+                            CornerRadius="8"
+                            Padding="12">
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                TextColor="{StaticResource Alert}"
+                                Style="{StaticResource BodySmall}"
+                                HorizontalOptions="Center" />
+                        </Frame>
+
+                        <!-- Nom d'affichage -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Nom d'affichage *" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding DisplayName}"
+                                Placeholder="Votre nom"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Email -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Email *" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding Email}"
+                                Placeholder="votre@email.com"
+                                Keyboard="Email"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Mot de passe -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Mot de passe *" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding Password}"
+                                Placeholder="Minimum 6 caractères"
+                                IsPassword="True"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Confirmer mot de passe -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Confirmer le mot de passe *" Style="{StaticResource Caption}" />
+                            <Entry
+                                Text="{Binding ConfirmPassword}"
+                                Placeholder="Répétez le mot de passe"
+                                IsPassword="True"
+                                Style="{StaticResource FlowkaEntry}" />
+                        </VerticalStackLayout>
+
+                        <!-- Bouton inscription -->
+                        <Button
+                            Text="Créer mon compte"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding RegisterCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                            Margin="0,8,0,0" />
+
+                        <!-- Indicateur de chargement -->
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            IsVisible="{Binding IsBusy}"
+                            HeightRequest="30" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Lien vers connexion -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label
+                        Text="Déjà un compte ?"
+                        Style="{StaticResource BodySmall}" />
+                    <Label
+                        Text="Se connecter"
+                        Style="{StaticResource BodySmall}"
+                        TextColor="{StaticResource Primary500}"
+                        TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToLoginCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

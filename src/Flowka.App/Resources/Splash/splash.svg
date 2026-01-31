@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="splashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6C4BF4"/>
+      <stop offset="100%" style="stop-color:#A58CFF"/>
+    </linearGradient>
+  </defs>
+  <!-- Flow wave symbol -->
+  <path d="M24 70 Q40 50, 64 64 T104 58" stroke="url(#splashGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M24 80 Q40 60, 64 74 T104 68" stroke="url(#splashGradient)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M24 90 Q40 70, 64 84 T104 78" stroke="url(#splashGradient)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.4"/>
+</svg>

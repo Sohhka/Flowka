@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    x:Class="Flowka.App.Views.Pages.CalendarPage"
+    x:DataType="vm:CalendarViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="Calendrier">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="24" RowSpacing="16">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <HorizontalStackLayout Grid.Column="0" Spacing="8">
+                <Button Text="&lt;"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding PreviousMonthCommand}" />
+                <Label Text="{Binding MonthYearDisplay}"
+                       Style="{StaticResource TitleMedium}"
+                       VerticalOptions="Center" />
+                <Button Text="&gt;"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding NextMonthCommand}" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2" Spacing="8">
+                <Button Text="Sync Google"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding SyncGoogleCalendarCommand}"
+                        IsEnabled="{Binding IsSyncing, Converter={StaticResource InverseBoolConverter}}" />
+                <Button Text="Aujourd'hui"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding GoToTodayCommand}" />
+                <Button Text="+ Événement"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding CreateEventCommand}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Days of week header -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="4">
+            <Label Grid.Column="0" Text="Lun" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="1" Text="Mar" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="2" Text="Mer" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="3" Text="Jeu" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="4" Text="Ven" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="5" Text="Sam" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            <Label Grid.Column="6" Text="Dim" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+        </Grid>
+
+        <!-- Calendar Grid -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding DaysInMonth}"
+                        ItemsLayout="VerticalGrid, 7"
+                        SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CalendarDayViewModel">
+                    <Frame Padding="8"
+                           Margin="2"
+                           CornerRadius="8"
+                           HasShadow="False"
+                           MinimumHeightRequest="80"
+                           BackgroundColor="{Binding IsToday, Converter={StaticResource BoolToColorConverter}, ConverterParameter='Primary700|Transparent'}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CalendarViewModel}}, Path=SelectDateCommand}"
+                                CommandParameter="{Binding Date}" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout>
+                            <!-- Day number -->
+                            <Label Text="{Binding DayNumber}"
+                                   Style="{StaticResource BodyMedium}"
+                                   FontAttributes="{Binding IsToday, Converter={StaticResource BoolToFontAttributesConverter}}"
+                                   Opacity="{Binding IsCurrentMonth, Converter={StaticResource BoolToOpacityConverter}}"
+                                   HorizontalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsToday}" Value="True">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <!-- Event indicators -->
+                            <HorizontalStackLayout HorizontalOptions="Center"
+                                                    Spacing="2"
+                                                    IsVisible="{Binding HasEvents}">
+                                <Ellipse Fill="{StaticResource Primary500}"
+                                         WidthRequest="6"
+                                         HeightRequest="6" />
+                                <Label Text="{Binding EventCount}"
+                                       Style="{StaticResource Caption}"
+                                       IsVisible="{Binding EventCount, Converter={StaticResource IntGreaterThanOneConverter}}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Selected day events panel -->
+        <Frame Grid.Row="3" Style="{StaticResource CardFrame}" HeightRequest="200">
+            <VerticalStackLayout Spacing="12">
+                <Label Style="{StaticResource TitleSmall}">
+                    <Label.Text>
+                        <MultiBinding StringFormat="Événements du {0:dddd dd MMMM}">
+                            <Binding Path="SelectedDate" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+
+                <CollectionView ItemsSource="{Binding Events}"
+                                EmptyView="Aucun événement">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CalendarEvent">
+                            <Frame Style="{StaticResource TaskCard}" Margin="0,0,0,8">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CalendarViewModel}}, Path=OpenEventCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <BoxView Grid.Column="0"
+                                             WidthRequest="4"
+                                             CornerRadius="2"
+                                             Color="{Binding Color, Converter={StaticResource StringToColorConverter}}" />
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="{Binding Title}" Style="{StaticResource BodyMedium}" />
+                                        <Label Style="{StaticResource Caption}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0:HH:mm} - {1:HH:mm}">
+                                                    <Binding Path="StartDateTime" />
+                                                    <Binding Path="EndDateTime" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

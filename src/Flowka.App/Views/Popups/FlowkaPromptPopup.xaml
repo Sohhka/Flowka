@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="Flowka.App.Views.Popups.FlowkaPromptPopup"
+               Color="Transparent"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+
+    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightCardElevated}, Dark={StaticResource DarkCardElevated}}"
+           BorderColor="{AppThemeBinding Light={StaticResource LightBorder}, Dark={StaticResource DarkBorder}}"
+           CornerRadius="16"
+           Padding="24"
+           HasShadow="True"
+           WidthRequest="400"
+           HorizontalOptions="Center"
+           VerticalOptions="Center">
+
+        <VerticalStackLayout Spacing="16">
+            <!-- Title -->
+            <Label x:Name="TitleLabel"
+                   Style="{StaticResource TitleSmall}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Message -->
+            <Label x:Name="MessageLabel"
+                   Style="{StaticResource Caption}"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap" />
+
+            <!-- Input field -->
+            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}"
+                   BorderColor="{AppThemeBinding Light={StaticResource LightInputBorder}, Dark={StaticResource DarkInputBorder}}"
+                   CornerRadius="10"
+                   Padding="12,8"
+                   HasShadow="False">
+                <Entry x:Name="InputEntry"
+                       FontFamily="Inter"
+                       FontSize="14"
+                       TextColor="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                       BackgroundColor="Transparent"
+                       Completed="OnEntryCompleted" />
+            </Frame>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Text="Annuler"
+                        Style="{StaticResource GhostButton}"
+                        Clicked="OnCancelClicked" />
+                <Button Grid.Column="1"
+                        Text="OK"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnAcceptClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.KanbanPage"
+    x:DataType="vm:KanbanViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="Kanban">
+
+    <Grid RowDefinitions="Auto,*" Padding="24">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="{Binding CurrentBoard.Name, FallbackValue='Kanban'}" Style="{StaticResource TitleLarge}" />
+                <Label Text="{Binding CurrentBoard.Description}" Style="{StaticResource Subtitle}" />
+            </VerticalStackLayout>
+            <HorizontalStackLayout Grid.Column="1" Spacing="12">
+                <Button Text="Ajouter une colonne"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding AddColumnCommand}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Kanban Board -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal">
+            <HorizontalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Columns}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:KanbanColumnViewModel">
+                        <Frame Style="{StaticResource CardFrame}"
+                               WidthRequest="320"
+                               VerticalOptions="Start"
+                               Padding="0">
+                            <Frame.GestureRecognizers>
+                                <DropGestureRecognizer
+                                    AllowDrop="True"
+                                    DragOverCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=DragOverColumnCommand}"
+                                    DragOverCommandParameter="{Binding .}"
+                                    DropCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=DropOnColumnCommand}"
+                                    DropCommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="0">
+
+                                <!-- Column Header -->
+                                <Grid Grid.Row="0"
+                                      BackgroundColor="{Binding Column.Color, Converter={StaticResource StringToColorConverter}}"
+                                      Padding="16,12"
+                                      ColumnDefinitions="*,Auto,Auto">
+
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Column.Name}"
+                                           Style="{StaticResource TitleSmall}"
+                                           TextColor="White"
+                                           VerticalOptions="Center" />
+
+                                    <Frame Grid.Column="1"
+                                           BackgroundColor="White"
+                                           Opacity="0.3"
+                                           CornerRadius="12"
+                                           Padding="8,4"
+                                           HasShadow="False"
+                                           Margin="0,0,8,0">
+                                        <Label Text="{Binding TaskCount}"
+                                               Style="{StaticResource BodySmall}"
+                                               TextColor="White"
+                                               FontAttributes="Bold" />
+                                    </Frame>
+
+                                    <!-- Column Menu -->
+                                    <Image Grid.Column="2"
+                                           WidthRequest="20"
+                                           HeightRequest="20"
+                                           VerticalOptions="Center"
+                                           HorizontalOptions="Center">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.EllipsisVertical}"
+                                                             FontFamily="FASolid"
+                                                             Color="White"
+                                                             Size="20" />
+                                        </Image.Source>
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=ShowColumnMenuCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+
+                                <!-- Tasks List -->
+                                <ScrollView Grid.Row="1" Padding="12" MaximumHeightRequest="500">
+                                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Tasks}">
+                                        <BindableLayout.EmptyView>
+                                            <Label Text="Aucune tâche"
+                                                   Style="{StaticResource Caption}"
+                                                   HorizontalOptions="Center"
+                                                   Margin="0,20" />
+                                        </BindableLayout.EmptyView>
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="models:FlowkaTask">
+                                                <Frame Style="{StaticResource TaskCard}">
+                                                    <Frame.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=ShowTaskSummaryCommand}"
+                                                            CommandParameter="{Binding .}" />
+                                                        <DragGestureRecognizer
+                                                            CanDrag="True"
+                                                            DragStartingCommand="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=StartDragCommand}"
+                                                            DragStartingCommandParameter="{Binding .}" />
+                                                    </Frame.GestureRecognizers>
+
+                                                    <VerticalStackLayout Spacing="8">
+                                                        <!-- Priority indicator -->
+                                                        <BoxView HeightRequest="3"
+                                                                 CornerRadius="2"
+                                                                 Color="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}"
+                                                                 HorizontalOptions="Fill"
+                                                                 IsVisible="{Binding Priority, Converter={StaticResource PriorityToVisibilityConverter}}" />
+
+                                                        <!-- Task Title + 3-dot menu -->
+                                                        <Grid ColumnDefinitions="*,Auto">
+                                                            <Label Grid.Column="0"
+                                                                   Text="{Binding Title}"
+                                                                   Style="{StaticResource BodyMedium}"
+                                                                   FontAttributes="Bold"
+                                                                   LineBreakMode="WordWrap"
+                                                                   MaxLines="2"
+                                                                   VerticalOptions="Center" />
+                                                            <Image Grid.Column="1"
+                                                                   WidthRequest="18"
+                                                                   HeightRequest="18"
+                                                                   VerticalOptions="Start"
+                                                                   HorizontalOptions="End">
+                                                                <Image.Source>
+                                                                    <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.EllipsisVertical}"
+                                                                                     FontFamily="FASolid"
+                                                                                     Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                                                                     Size="16" />
+                                                                </Image.Source>
+                                                                <Image.GestureRecognizers>
+                                                                    <TapGestureRecognizer
+                                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=OpenTaskCommand}"
+                                                                        CommandParameter="{Binding .}" />
+                                                                </Image.GestureRecognizers>
+                                                            </Image>
+                                                        </Grid>
+
+                                                        <!-- Description preview -->
+                                                        <Label Text="{Binding Description}"
+                                                               Style="{StaticResource Caption}"
+                                                               LineBreakMode="TailTruncation"
+                                                               MaxLines="2"
+                                                               IsVisible="{Binding Description, Converter={StaticResource IsNotEmptyConverter}}" />
+
+                                                        <!-- Image thumbnail -->
+                                                        <Grid IsVisible="{Binding HasImages}"
+                                                              HeightRequest="60">
+                                                            <Frame CornerRadius="6" Padding="0" HasShadow="False" IsClippedToBounds="True"
+                                                                   BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}">
+                                                                <Image Source="{Binding FirstImagePath, Converter={StaticResource FilePathToImageSourceConverter}}"
+                                                                       Aspect="AspectFill"
+                                                                       HeightRequest="60" />
+                                                            </Frame>
+                                                            <Frame BackgroundColor="{StaticResource Primary700}"
+                                                                   CornerRadius="10"
+                                                                   Padding="6,2"
+                                                                   HasShadow="False"
+                                                                   HorizontalOptions="End"
+                                                                   VerticalOptions="End"
+                                                                   Margin="4"
+                                                                   IsVisible="{Binding ImageCount, Converter={StaticResource IntGreaterThanOneConverter}}">
+                                                                <Label Text="{Binding ImageCount, StringFormat='+{0}'}"
+                                                                       Style="{StaticResource Caption}"
+                                                                       TextColor="White"
+                                                                       FontAttributes="Bold" />
+                                                            </Frame>
+                                                        </Grid>
+
+                                                        <!-- Footer: Due date & tags -->
+                                                        <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding DueDate, Converter={StaticResource IsNotNullConverter}}">
+                                                            <HorizontalStackLayout Grid.Column="0" Spacing="4">
+                                                                <Image WidthRequest="12" HeightRequest="12" VerticalOptions="Center">
+                                                                    <Image.Source>
+                                                                        <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Calendar}"
+                                                                                         FontFamily="FARegular"
+                                                                                         Color="{AppThemeBinding Light={StaticResource LightTextMuted}, Dark={StaticResource DarkTextMuted}}"
+                                                                                         Size="12" />
+                                                                    </Image.Source>
+                                                                </Image>
+                                                                <Label Style="{StaticResource Caption}"
+                                                                       TextColor="{Binding IsOverdue, Converter={StaticResource BoolToColorConverter}, ConverterParameter='Alert|DarkTextMuted'}">
+                                                                    <Label.Text>
+                                                                        <MultiBinding StringFormat="{}{0:dd MMM}">
+                                                                            <Binding Path="DueDate" />
+                                                                        </MultiBinding>
+                                                                    </Label.Text>
+                                                                </Label>
+                                                            </HorizontalStackLayout>
+                                                        </Grid>
+                                                    </VerticalStackLayout>
+                                                </Frame>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </ScrollView>
+
+                                <!-- Add Task Button -->
+                                <Button Grid.Row="2"
+                                        Text="+ Ajouter une tâche"
+                                        Style="{StaticResource GhostButton}"
+                                        TextColor="{StaticResource Primary300}"
+                                        Margin="12"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:KanbanViewModel}}, Path=CreateTaskCommand}"
+                                        CommandParameter="{Binding .}" />
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Loading indicator -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+    </Grid>
+
+</ContentPage>

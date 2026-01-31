@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============================================ -->
+    <!-- Primary Palette - Muted purple gradient -->
+    <!-- ============================================ -->
+    <Color x:Key="Primary900">#1A1A24</Color>
+    <Color x:Key="Primary800">#262635</Color>
+    <Color x:Key="Primary700">#3D3D52</Color>
+    <Color x:Key="Primary600">#52526B</Color>
+    <Color x:Key="Primary500">#6B6B85</Color>
+    <Color x:Key="Primary400">#8585A0</Color>
+    <Color x:Key="Primary300">#A3A3B8</Color>
+    <Color x:Key="Primary200">#C2C2D1</Color>
+    <Color x:Key="Primary100">#DFB6B2</Color>
+    <Color x:Key="Primary50">#FBE4D8</Color>
+
+    <!-- Gradient Colors -->
+    <Color x:Key="GradientStart">#3D3D52</Color>
+    <Color x:Key="GradientMid">#6B6B85</Color>
+    <Color x:Key="GradientEnd">#DFB6B2</Color>
+
+    <!-- Secondary / Accent Palette -->
+    <Color x:Key="AccentRoseViolet">#6B6B85</Color>
+    <Color x:Key="AccentPink">#DFB6B2</Color>
+    <Color x:Key="AccentBlue">#6B8CAE</Color>
+    <Color x:Key="AccentCyan">#7AACAC</Color>
+
+    <!-- Semantic Colors -->
+    <Color x:Key="Success">#5D9E7A</Color>
+    <Color x:Key="SuccessLight">#7DB895</Color>
+    <Color x:Key="SuccessBg">#E8F5ED</Color>
+    <Color x:Key="Alert">#C75D5D</Color>
+    <Color x:Key="AlertLight">#DB7F7F</Color>
+    <Color x:Key="AlertBg">#FAE8E8</Color>
+    <Color x:Key="Warning">#C9A25D</Color>
+    <Color x:Key="WarningLight">#DDB97A</Color>
+    <Color x:Key="WarningBg">#FBF4E7</Color>
+    <Color x:Key="Info">#5D8BC9</Color>
+    <Color x:Key="InfoLight">#7FA5DB</Color>
+    <Color x:Key="InfoBg">#E8F0FA</Color>
+
+    <!-- ============================================ -->
+    <!-- Dark Mode Colors - Muted purple tones -->
+    <!-- ============================================ -->
+    <Color x:Key="DarkBackground">#1A1A24</Color>
+    <Color x:Key="DarkSurface">#1E1E2A</Color>
+    <Color x:Key="DarkCard">#262635</Color>
+    <Color x:Key="DarkCardHover">#30303F</Color>
+    <Color x:Key="DarkCardElevated">#30303F</Color>
+    <Color x:Key="DarkCardActive">#3D3D52</Color>
+    <Color x:Key="DarkTextPrimary">#FFFFFF</Color>
+    <Color x:Key="DarkTextSecondary">#E0E0E8</Color>
+    <Color x:Key="DarkTextMuted">#A0A0B0</Color>
+    <Color x:Key="DarkTextDisabled">#606070</Color>
+    <Color x:Key="DarkBorder">#3D3D52</Color>
+    <Color x:Key="DarkBorderLight">#52526B</Color>
+    <Color x:Key="DarkBorderSubtle">#30303F</Color>
+    <Color x:Key="DarkInputBg">#1E1E2A</Color>
+    <Color x:Key="DarkInputBorder">#3D3D52</Color>
+    <Color x:Key="DarkOverlay">#801A1A24</Color>
+
+    <!-- ============================================ -->
+    <!-- Light Mode Colors - Soft muted tones -->
+    <!-- ============================================ -->
+    <Color x:Key="LightBackground">#F5F3F1</Color>
+    <Color x:Key="LightSurface">#F8F6F4</Color>
+    <Color x:Key="LightCard">#EDE8E5</Color>
+    <Color x:Key="LightCardHover">#E5DED9</Color>
+    <Color x:Key="LightCardElevated">#F0EBE8</Color>
+    <Color x:Key="LightCardActive">#DDD5CF</Color>
+    <Color x:Key="LightTextPrimary">#2D2D3A</Color>
+    <Color x:Key="LightTextSecondary">#4A4A5A</Color>
+    <Color x:Key="LightTextMuted">#7A7A8A</Color>
+    <Color x:Key="LightTextDisabled">#A5A5B0</Color>
+    <Color x:Key="LightBorder">#D8D0CA</Color>
+    <Color x:Key="LightBorderLight">#E0D8D2</Color>
+    <Color x:Key="LightBorderSubtle">#EAE4E0</Color>
+    <Color x:Key="LightInputBg">#FAF8F6</Color>
+    <Color x:Key="LightInputBorder">#D0C8C2</Color>
+    <Color x:Key="LightOverlay">#402D2D3A</Color>
+
+    <!-- Button Colors (Light theme specific) -->
+    <Color x:Key="LightButton">#C8BEB8</Color>
+    <Color x:Key="LightButtonHover">#D5CCC6</Color>
+    <Color x:Key="LightButtonPressed">#B8ADA6</Color>
+    <Color x:Key="LightButtonText">#2D2D3A</Color>
+
+    <!-- Neutral -->
+    <Color x:Key="NeutralDark">#1A1A24</Color>
+    <Color x:Key="NeutralLight">#FBE4D8</Color>
+    <Color x:Key="Transparent">Transparent</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+    <!-- Kanban Column Colors -->
+    <Color x:Key="KanbanTodo">#6B6B85</Color>
+    <Color x:Key="KanbanTodoBg">#FBE4D8</Color>
+    <Color x:Key="KanbanInProgress">#5D8BC9</Color>
+    <Color x:Key="KanbanInProgressBg">#E8F0FA</Color>
+    <Color x:Key="KanbanReview">#C9A25D</Color>
+    <Color x:Key="KanbanReviewBg">#FBF4E7</Color>
+    <Color x:Key="KanbanDone">#5D9E7A</Color>
+    <Color x:Key="KanbanDoneBg">#E8F5ED</Color>
+
+    <!-- Priority Colors -->
+    <Color x:Key="PriorityNone">#8585A0</Color>
+    <Color x:Key="PriorityLow">#5D9E7A</Color>
+    <Color x:Key="PriorityMedium">#C9A25D</Color>
+    <Color x:Key="PriorityHigh">#D18656</Color>
+    <Color x:Key="PriorityCritical">#C75D5D</Color>
+
+    <!-- Shadows and overlays -->
+    <Color x:Key="ShadowLight">#0A262635</Color>
+    <Color x:Key="ShadowMedium">#1A262635</Color>
+    <Color x:Key="ShadowDark">#33262635</Color>
+    <Color x:Key="OverlayColor">#801A1A24</Color>
+
+</ResourceDictionary>

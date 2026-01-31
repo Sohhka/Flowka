@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    xmlns:models="clr-namespace:Flowka.Core.Models;assembly=Flowka.Core"
+    xmlns:fa="clr-namespace:Flowka.App.Helpers"
+    x:Class="Flowka.App.Views.Pages.NoteDetailPage"
+    x:DataType="vm:NoteDetailViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="{Binding Title}">
+
+    <Grid>
+
+    <!-- Main Content -->
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Padding="24">
+
+        <!-- Toolbar -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+            <Entry Grid.Column="0"
+                   Text="{Binding NoteTitle}"
+                   Style="{StaticResource FlowkaEntry}"
+                   FontFamily="MontserratBold"
+                   FontSize="24"
+                   Placeholder="Titre de la note" />
+
+            <HorizontalStackLayout Grid.Column="1" Spacing="12">
+                <Button Text="{Binding Note.IsPinned, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Désépingler|Épingler'}"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding TogglePinCommand}" />
+                <Button Text="{Binding Note.IsFavorite, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Retirer favori|Ajouter favori'}"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding ToggleFavoriteCommand}" />
+                <Button Text="Supprimer"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding DeleteCommand}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Editor -->
+        <Frame Grid.Row="1" Style="{StaticResource CardFrame}" Padding="16">
+            <Editor Text="{Binding NoteContent}"
+                    Style="{StaticResource FlowkaEditor}"
+                    Placeholder="Commencez à écrire..."
+                    AutoSize="TextChanges" />
+        </Frame>
+
+        <!-- Images Section -->
+        <Frame Grid.Row="2" Style="{StaticResource CardFrame}" Padding="16" Margin="0,16,0,0">
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <Image WidthRequest="16" HeightRequest="16">
+                            <Image.Source>
+                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Image}"
+                                                 FontFamily="FASolid"
+                                                 Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                 Size="16" />
+                            </Image.Source>
+                        </Image>
+                        <Label Text="Images" Style="{StaticResource TitleSmall}" />
+                    </HorizontalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="+ Ajouter"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding AddImageCommand}" />
+                </Grid>
+
+                <CollectionView ItemsSource="{Binding Images}"
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="120"
+                                IsVisible="{Binding Images.Count, Converter={StaticResource IntToBoolConverter}}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ImageAttachment">
+                            <Frame Padding="4" Margin="0,0,8,0" CornerRadius="8" HasShadow="False"
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource LightCardHover}, Dark={StaticResource DarkCardHover}}">
+                                <Grid RowDefinitions="*,Auto">
+                                    <Image Grid.Row="0"
+                                           Source="{Binding FilePath}"
+                                           Aspect="AspectFill"
+                                           WidthRequest="100"
+                                           HeightRequest="80">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NoteDetailViewModel}}, Path=PreviewImageCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <Image Grid.Row="1"
+                                           WidthRequest="14"
+                                           HeightRequest="14"
+                                           HorizontalOptions="End"
+                                           Margin="4">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Xmark}"
+                                                             FontFamily="FASolid"
+                                                             Color="{StaticResource Alert}"
+                                                             Size="14" />
+                                        </Image.Source>
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NoteDetailViewModel}}, Path=RemoveImageCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label Text="Aucune image"
+                       Style="{StaticResource Caption}"
+                       HorizontalOptions="Center"
+                       IsVisible="{Binding Images.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Linked Tasks Section -->
+        <Frame Grid.Row="3" Style="{StaticResource CardFrame}" Padding="16" Margin="0,16,0,0">
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <Image WidthRequest="16" HeightRequest="16">
+                            <Image.Source>
+                                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Link}"
+                                                 FontFamily="FASolid"
+                                                 Color="{AppThemeBinding Light={StaticResource LightTextPrimary}, Dark={StaticResource DarkTextPrimary}}"
+                                                 Size="16" />
+                            </Image.Source>
+                        </Image>
+                        <Label Text="Tâches liées" Style="{StaticResource TitleSmall}" />
+                    </HorizontalStackLayout>
+                    <Picker Grid.Column="1"
+                            Title="Lier une tâche..."
+                            ItemsSource="{Binding AvailableTasks}"
+                            ItemDisplayBinding="{Binding Title}"
+                            SelectedItem="{Binding Source={RelativeSource Self}, Path=SelectedItem}"
+                            SelectedIndexChanged="OnTaskPickerSelectedIndexChanged"
+                            WidthRequest="200" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding LinkedTasks}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:FlowkaTask">
+                            <Frame Style="{StaticResource CardFrame}" Padding="12">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Title}"
+                                           Style="{StaticResource BodyMedium}"
+                                           VerticalOptions="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NoteDetailViewModel}}, Path=OpenLinkedTaskCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                    <Frame Grid.Column="1"
+                                           BackgroundColor="{Binding Priority, Converter={StaticResource PriorityToColorConverter}}"
+                                           CornerRadius="4"
+                                           Padding="6,2"
+                                           HasShadow="False"
+                                           IsVisible="{Binding Priority, Converter={StaticResource PriorityToVisibilityConverter}}">
+                                        <Label Text="{Binding Priority}"
+                                               Style="{StaticResource Caption}"
+                                               TextColor="White" />
+                                    </Frame>
+                                    <Image Grid.Column="2"
+                                           WidthRequest="16"
+                                           HeightRequest="16"
+                                           VerticalOptions="Center"
+                                           Margin="8,0,0,0">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Xmark}"
+                                                             FontFamily="FASolid"
+                                                             Color="{StaticResource Alert}"
+                                                             Size="16" />
+                                        </Image.Source>
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NoteDetailViewModel}}, Path=UnlinkTaskCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="Aucune tâche liée"
+                       Style="{StaticResource Caption}"
+                       HorizontalOptions="Center"
+                       IsVisible="{Binding LinkedTasks.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter='Inverse'}" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Footer -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Style="{StaticResource Caption}">
+                    <Label.Text>
+                        <MultiBinding StringFormat="Créé le {0:dd/MM/yyyy à HH:mm}">
+                            <Binding Path="Note.CreatedAt" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+                <Label Style="{StaticResource Caption}">
+                    <Label.Text>
+                        <MultiBinding StringFormat="Modifié le {0:dd/MM/yyyy à HH:mm}">
+                            <Binding Path="Note.UpdatedAt" />
+                        </MultiBinding>
+                    </Label.Text>
+                </Label>
+            </VerticalStackLayout>
+
+            <Button Grid.Column="1"
+                    Text="Enregistrer"
+                    Style="{StaticResource PrimaryButton}"
+                    IsVisible="{Binding HasChanges}"
+                    Command="{Binding SaveCommand}" />
+        </Grid>
+
+    </Grid>
+
+    <!-- Image Preview Overlay -->
+    <Grid IsVisible="{Binding IsImagePreviewVisible}"
+          BackgroundColor="{AppThemeBinding Light={StaticResource LightOverlay}, Dark={StaticResource DarkOverlay}}"
+          ZIndex="100">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding CloseImagePreviewCommand}" />
+        </Grid.GestureRecognizers>
+
+        <!-- Close Button -->
+        <Button Style="{StaticResource IconButton}"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="16"
+                ZIndex="101"
+                Command="{Binding CloseImagePreviewCommand}">
+            <Button.ImageSource>
+                <FontImageSource Glyph="{x:Static fa:FontAwesomeIcons.Xmark}"
+                                 FontFamily="FASolid"
+                                 Color="White"
+                                 Size="24" />
+            </Button.ImageSource>
+        </Button>
+
+        <!-- Full-size Image -->
+        <Image Source="{Binding PreviewImagePath}"
+               Aspect="AspectFit"
+               Margin="40"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill" />
+    </Grid>
+
+    </Grid>
+
+</ContentPage>

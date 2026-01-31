@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Flowka.App.ViewModels"
+    x:Class="Flowka.App.Views.Pages.SettingsPage"
+    x:DataType="vm:SettingsViewModel"
+    Style="{StaticResource FlowkaPage}"
+    Title="Paramètres">
+
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="24">
+
+            <!-- Header -->
+            <Label Text="Paramètres" Style="{StaticResource TitleLarge}" />
+
+            <!-- Appearance -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Apparence" Style="{StaticResource TitleSmall}" />
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="16">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Thème" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Picker Grid.Row="0" Grid.Column="1"
+                                ItemsSource="{Binding ThemeOptions}"
+                                SelectedItem="{Binding SelectedTheme}"
+                                WidthRequest="150" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Langue" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Picker Grid.Row="1" Grid.Column="1"
+                                ItemsSource="{Binding LanguageOptions}"
+                                SelectedItem="{Binding SelectedLanguage}"
+                                WidthRequest="150" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Mode compact" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Switch Grid.Row="2" Grid.Column="1"
+                                IsToggled="{Binding CompactMode}"
+                                OnColor="{StaticResource Primary500}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tasks -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Tâches" Style="{StaticResource TitleSmall}" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Afficher les tâches terminées" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding ShowCompletedTasks}"
+                                OnColor="{StaticResource Primary500}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Calendar -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Calendrier" Style="{StaticResource TitleSmall}" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Vue par défaut" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Picker Grid.Column="1"
+                                ItemsSource="{Binding CalendarViewOptions}"
+                                SelectedItem="{Binding DefaultCalendarView}"
+                                WidthRequest="150" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Notifications -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Notifications" Style="{StaticResource TitleSmall}" />
+
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="16">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Activer les notifications" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Switch Grid.Row="0" Grid.Column="1"
+                                IsToggled="{Binding EnableNotifications}"
+                                OnColor="{StaticResource Primary500}" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Sons" Style="{StaticResource BodyMedium}" VerticalOptions="Center" />
+                        <Switch Grid.Row="1" Grid.Column="1"
+                                IsToggled="{Binding EnableSounds}"
+                                OnColor="{StaticResource Primary500}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Data -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Données" Style="{StaticResource TitleSmall}" />
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="Exporter"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ExportDataCommand}" />
+                        <Button Text="Importer"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ImportDataCommand}" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Supprimer toutes les données"
+                            Style="{StaticResource DangerButton}"
+                            Command="{Binding ClearAllDataCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- About -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="À propos" Style="{StaticResource TitleSmall}" />
+                    <Label Text="{Binding AppVersion, StringFormat='Flowka v{0}'}" Style="{StaticResource BodyMedium}" />
+                    <Button Text="En savoir plus"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding ShowAboutCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
