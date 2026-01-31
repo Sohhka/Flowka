@@ -44,6 +44,9 @@ Flowka fully supports both dark and light themes. Every screen, popup, and compo
 |:---:|:---:|
 | ![Dark Theme](img/dark_theme.png) | ![Light Theme](img/ligh_theme.png) |
 
+### Process performance
+![Process performance](img/monitor.png)
+
 ## Tech Stack
 
 - **.NET 9** / **C# 13**
